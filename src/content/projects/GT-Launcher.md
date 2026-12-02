@@ -34,7 +34,7 @@ gallery:
   - src: "/projects/GT-Launcher/search-mixed-results.gif"
     alt: "Omni-Terminal karma arama motoru"
     caption: "OmniSearch — Web, Play Store, uygulamalar ve sistem ayarları tek komuta kutusunda."
-version: "v4.18.1"
+version: "v4.57.1"
 summary: "Tamamen modüler kart sistemine sahip bir Android ana ekranı: kapasite tabanlı kart üretici, OmniSearch komuta güvertesi, Slide List uygulama çekmecesi ve OBD-II destekli Drive Mode ile."
 techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gson", "Material3"]
 ---
