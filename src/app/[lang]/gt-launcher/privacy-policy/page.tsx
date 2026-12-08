@@ -30,7 +30,7 @@ const CONTACT_EMAIL = 'goktugturhan74@gmail.com';
 const en: Copy = {
   back: 'Back to GT-Launcher',
   title: 'GT-Launcher Privacy Policy',
-  updated: 'Last updated: September 25, 2026',
+  updated: 'Last updated: December 8, 2026',
   intro:
     'GT-Launcher (com.alazndy.gtlauncher) is a home screen replacement for Android. It has no user accounts and no servers of its own. Almost everything it does happens on your device. This page lists the few things that leave your device, so you can decide for yourself.',
   summaryLabel: 'Summary:',
@@ -51,6 +51,8 @@ const en: Copy = {
         ['Weather card', 'OpenWeatherMap', "Your device's coordinates (GPS or network location), the app language and the app's API key", 'Only if you use the Weather card and grant location permission'],
         ['Finance card', 'CoinGecko, Frankfurter, Twelve Data, Yahoo Finance', 'The stock, crypto or currency symbols you added (never quantities or prices you paid)', 'Only if you use the Finance card'],
         ['Maps in Drive Mode', 'Google Maps SDK (Google)', 'Data the Maps SDK collects to draw the map, such as location and device information', 'Only when the Drive Mode map is shown'],
+        ['Route and place search in Drive Mode', "OSRM public routing server (router.project-osrm.org) and the device's geocoder (normally Google)", 'Start and destination coordinates for the route, the place or address you search for, and your IP address', 'Only when you start in-app navigation or search for a place'],
+        ['Shared Maps short links', 'Google Maps', 'The short link and your IP address', 'Only when you tap Resolve Maps link'],
         ['Premium subscription', 'Google Play Billing (Google)', 'Handled by Google Play; the app does not receive your payment details', 'Only if you buy or restore a subscription'],
         ['Text recognition', 'Google Play services ML Kit', 'Text is recognized on the device; the SDK may send diagnostic and device identifiers', 'Only when you use a feature that reads text'],
         ['Crash reports', 'Firebase Crashlytics (Google)', 'See section 3', 'Only if you opt in'],
@@ -68,7 +70,7 @@ const en: Copy = {
       rows: [
         ['Contacts, Phone (call)', 'Fast-dial and favorite-contact cards, contact search', 'No'],
         ['Calendar', 'Upcoming-events card', 'No'],
-        ['Location (fine and coarse)', 'Weather card, Drive Mode map and speed, remembering where you parked', 'Weather and map only, see section 2'],
+        ['Location (fine and coarse)', 'Weather card, Drive Mode map and speed, remembering where you parked', 'Weather, map and route search only, see section 2'],
         ['Bluetooth', 'Connecting to an OBD adapter and detecting your car\'s Bluetooth to save the parking spot', 'No'],
         ['Microphone', 'Voice-memo card and the audio visualizer', 'No'],
         ['Camera', 'Camera and flashlight cards', 'No'],
@@ -101,7 +103,7 @@ const en: Copy = {
 const tr: Copy = {
   back: "GT-Launcher'a Dön",
   title: 'GT-Launcher Gizlilik Politikası',
-  updated: 'Son güncelleme: 25 Eylül 2026',
+  updated: 'Son güncelleme: 8 Aralık 2026',
   intro:
     "GT-Launcher (com.alazndy.gtlauncher) Android için bir ana ekran uygulamasıdır. Kullanıcı hesabı ve kendi sunucusu yoktur. Yaptığı işin neredeyse tamamı cihazında gerçekleşir. Bu sayfa, cihazdan dışarı çıkan az sayıdaki şeyi listeler, böylece karar sen verirsin.",
   summaryLabel: 'Özet:',
@@ -122,6 +124,8 @@ const tr: Copy = {
         ['Hava durumu kartı', 'OpenWeatherMap', 'Cihazının koordinatları (GPS veya ağ konumu), uygulama dili ve uygulamanın API anahtarı', 'Yalnızca Hava Durumu kartını kullanırsan ve konum izni verirsen'],
         ['Finans kartı', 'CoinGecko, Frankfurter, Twelve Data, Yahoo Finance', 'Eklediğin hisse, kripto ya da döviz sembolleri (miktar veya ödediğin fiyat asla gönderilmez)', 'Yalnızca Finans kartını kullanırsan'],
         ['Drive Mode haritası', 'Google Maps SDK (Google)', 'Haritayı çizmek için Maps SDK\'sının topladığı veriler (konum, cihaz bilgisi gibi)', 'Yalnızca Drive Mode haritası görünürken'],
+        ['Drive Mode rota ve yer arama', 'OSRM açık rota sunucusu (router.project-osrm.org) ve cihazın adres çözücüsü (genellikle Google)', 'Rota için başlangıç ve varış koordinatları, aradığın yer ya da adres ve IP adresin', 'Yalnızca uygulama içi navigasyonu başlattığında ya da yer aradığında'],
+        ['Paylaşılan Maps kısa linkleri', 'Google Maps', 'Kısa link ve IP adresin', 'Yalnızca Maps linkini çöz düğmesine dokunduğunda'],
         ['Premium abonelik', 'Google Play Billing (Google)', 'Google Play tarafından yönetilir, uygulama ödeme bilgilerini almaz', 'Yalnızca abonelik satın alır veya geri yüklersen'],
         ['Metin tanıma', 'Google Play hizmetleri ML Kit', 'Metin cihazda tanınır, SDK tanılama ve cihaz kimliği gönderebilir', 'Yalnızca metin okuyan bir özelliği kullanırsan'],
         ['Çökme raporları', 'Firebase Crashlytics (Google)', 'Bkz. bölüm 3', 'Yalnızca sen kabul edersen'],
@@ -139,7 +143,7 @@ const tr: Copy = {
       rows: [
         ['Rehber, Telefon (arama)', 'Hızlı arama ve favori kişi kartları, kişi arama', 'Hayır'],
         ['Takvim', 'Yaklaşan etkinlikler kartı', 'Hayır'],
-        ['Konum (hassas ve yaklaşık)', 'Hava durumu kartı, Drive Mode haritası ve hız, park yerini hatırlama', 'Yalnızca hava durumu ve harita, bkz. bölüm 2'],
+        ['Konum (hassas ve yaklaşık)', 'Hava durumu kartı, Drive Mode haritası ve hız, park yerini hatırlama', 'Yalnızca hava durumu, harita ve rota arama, bkz. bölüm 2'],
         ['Bluetooth', "OBD adaptörüne bağlanma, aracın Bluetooth'unu algılayıp park yerini kaydetme", 'Hayır'],
         ['Mikrofon', 'Sesli not kartı ve ses görselleştirici', 'Hayır'],
         ['Kamera', 'Kamera ve fener kartları', 'Hayır'],
