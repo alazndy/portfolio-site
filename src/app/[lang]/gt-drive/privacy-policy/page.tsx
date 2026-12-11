@@ -25,134 +25,248 @@ interface Copy {
   contactBody: string;
 }
 
-const CONTACT_EMAIL = 'goktugturhan74@gmail.com';
+const CONTACT_EMAIL = 'gt@alazlab.com';
 
 const en: Copy = {
-  back: 'Back to AlazLab',
-  title: 'GT Drive Privacy Policy',
-  updated: 'Last updated: November 5, 2026',
-  intro:
-    'GT Drive (com.alazndy.gtdrive) is a driving dashboard for Android: speed, map, OBD gauges, trips, maintenance and fuel tracking. It has no user accounts and no servers of its own. Almost everything it does happens on your device. This page lists the few things that leave your device, so you can decide for yourself.',
-  summaryLabel: 'Summary:',
-  summary:
-    'Your trips, vehicles, maintenance records, fuel logs, parking location and settings stay on your device. The app has no analytics, no advertising and no crash reporting.',
-  sections: [
+  "back": "Back to AlazLab",
+  "title": "GT Drive Privacy Policy",
+  "updated": "Last updated: November 5, 2026",
+  "intro": "GT Drive (com.alazndy.gtdrive) is an Android driving dashboard with maps, route guidance, OBD gauges, trips, vehicle maintenance and fuel records. There are no user accounts or developer-operated data servers. Some online features send data to external service providers as described below.",
+  "summaryLabel": "Summary:",
+  "summary": "Vehicle and trip records are stored locally. There are no ads, in-app purchases or developer-operated analytics and crash-reporting services in this version. Maps and text-recognition SDKs can collect their own usage, diagnostic and identifier data.",
+  "sections": [
     {
-      heading: '1. What stays on your device',
-      body:
-        'Your vehicles, trips, routes, maintenance and fuel records, OBD readings, parking location, settings and any photos or text you scan are stored on your device only. GT Drive does not upload them anywhere. Notification content read for navigation (section 4) is processed in memory and is not stored or sent.',
+      "heading": "1. Local records and optional sharing",
+      "body": "Vehicles, trips, routes, OBD readings, fuel and maintenance records, parking records and settings are stored on your device. Receipt images and recognized text are processed on the device. GT Drive does not automatically upload these local records to its own server. If you choose an Android share action, the generated file and any route or record information it contains are passed to the app or recipient you select. Copies shared this way are outside GT Drive storage."
     },
     {
-      heading: '2. What leaves your device',
-      body:
-        'None of these services is given your name, email, phone number, contacts or messages, because the app has no account to attach them to. GT Drive contains no advertising or analytics SDKs.',
-      head: ['Feature', 'Sent to', 'What is sent', 'When'],
-      rows: [
-        ['Map', 'Google Maps SDK (Google)', 'Data the Maps SDK collects to draw the map, such as location and device information', 'Only when the map is shown'],
-        ['Route search', 'OSRM public routing server (router.project-osrm.org); the system geocoder for place names', 'The start and destination coordinates of the route you start, and the place text you search for (the system geocoder, normally Google, receives it)', 'Only when you start in-app navigation or search for a place'],
-        ['Text recognition', 'Google Play services ML Kit', 'Text is recognized on the device; the SDK may send diagnostic and device identifiers', 'Only when you use a feature that reads text'],
+      "heading": "2. External services and transmitted data",
+      "body": "Sending data off the device counts as collection even when the developer does not receive it. External providers can receive IP addresses and request information. Avoid entering private information in place searches. Network requests occur only when the related feature or SDK is used; SDK diagnostics are distinct from your local vehicle records.",
+      "head": [
+        "Feature",
+        "Recipient",
+        "Data and purpose",
+        "When"
       ],
+      "rows": [
+        [
+          "Map",
+          "Google Maps SDK (Google)",
+          "Location and map-camera requests needed to display the map; SDK identifiers, device/app metadata, IP address, map interactions and SDK crash/diagnostic metrics may be processed for operation, diagnostics and service improvement.",
+          "When maps and their SDK are used"
+        ],
+        [
+          "Place search",
+          "Nominatim public service (nominatim.openstreetmap.org); device system geocoder provider",
+          "Search text and, when available, a search area derived from the current location to find and rank destinations.",
+          "When you search for or resolve a place"
+        ],
+        [
+          "Route calculation",
+          "OSRM public server (router.project-osrm.org)",
+          "Origin and destination coordinates to calculate driving routes, including recalculation after a deviation.",
+          "When you start navigation or a route is recalculated"
+        ],
+        [
+          "Street and parking addresses",
+          "Device system geocoder provider",
+          "Current or parking coordinates to obtain a readable address. The geocoder provider depends on the device.",
+          "When the dashboard resolves an address or a parking location is saved"
+        ],
+        [
+          "Receipt text recognition",
+          "Google Play services ML Kit",
+          "Images and text are recognized on-device. The SDK can transmit device/app information, installation or device identifiers, performance/error metrics and feature-use events for diagnostics and usage analytics.",
+          "When text recognition and its SDK are used"
+        ]
+      ]
     },
     {
-      heading: '3. Location',
-      body:
-        'GT Drive uses your precise location for speed, the map, trip recording and remembering where you parked. While a trip is being recorded the app runs a foreground service with a visible notification so Android allows location access. Location is stored on your device and is sent off the device only as described in section 2. You can stop recording and revoke the permission in Android settings at any time.',
+      "heading": "3. Location and foreground navigation",
+      "body": "Location supports GPS speed, the map, trip tracking, route progress and parking features. Precise or approximate location depends on the permission you grant; some features need precise fixes. A location foreground service is started for route navigation initiated by you and shows an ongoing navigation notification with a Stop action. This statement does not mean every trip record is maintained by that service. You can stop navigation and revoke location permission in Android settings. Coordinates may leave the device for the online services in section 2."
     },
     {
-      heading: '4. Permissions and why they are requested',
-      body: 'You can withdraw any permission in Android settings. The related feature stops working; the rest of the app continues to work.',
-      head: ['Permission', 'Used for', 'Leaves the device?'],
-      rows: [
-        ['Location (fine and coarse), foreground service location', 'Speed, map, trip recording, remembering where you parked', 'Map and route search only, see section 2'],
-        ['Bluetooth', 'Connecting to an OBD adapter and detecting your car\'s Bluetooth to save the parking spot', 'No'],
-        ['Camera', 'Camera features and text scanning', 'No'],
-        ['Phone (call)', 'Calling a contact you choose from the app', 'No'],
-        ['Notifications', 'Showing the trip-recording notification', 'No'],
-        ['Notification access', 'Reading the navigation notification of your navigation app (turn, distance, ETA) and now-playing media information to show them on the dashboard. Only these are used; other notifications are ignored and nothing is stored', 'No'],
-        ['Internet and network state', 'Map tiles and route search', 'See section 2'],
+      "heading": "4. Permissions and notification access",
+      "body": "Permissions can be denied or revoked in Android settings. The related feature may stop working. No account or sign-in is required.",
+      "head": [
+        "Permission",
+        "Purpose",
+        "Handling"
       ],
+      "rows": [
+        [
+          "Location; foreground service location",
+          "Speed, map, trips, navigation and parking",
+          "Local records plus transfers in section 2"
+        ],
+        [
+          "Bluetooth connect/scan",
+          "Find/connect to a compatible OBD adapter and recognize the configured vehicle Bluetooth connection",
+          "OBD readings are processed locally"
+        ],
+        [
+          "Camera",
+          "Scan receipt text for fuel records",
+          "On-device image recognition; SDK diagnostics are described above"
+        ],
+        [
+          "Phone (call)",
+          "Direct-call actions where available in the shared driving module",
+          "This permission does not grant call-log or SMS access. This version does not upload telephone numbers or call history."
+        ],
+        [
+          "Notifications",
+          "Ongoing navigation and maintenance reminder notifications",
+          "Shown on your device"
+        ],
+        [
+          "Notification access",
+          "Optionally read supported navigation notifications for turns, distance, arrival time and recognized traffic alerts",
+          "The listener filters navigation app packages, ignores other notifications and processes navigation content in memory without uploading it or writing it to the app database. This standalone version does not read media notifications through this listener."
+        ],
+        [
+          "Internet/network state",
+          "Online maps, place/address lookup, route calculation and SDK communication",
+          "Transfers are described in section 2"
+        ]
+      ]
     },
     {
-      heading: '5. Children',
-      body: 'GT Drive is not directed to children under 13 and does not knowingly collect data from them.',
+      "heading": "5. Security, retention and deletion",
+      "body": "OSRM and Nominatim requests use HTTPS. ML Kit documents HTTPS for its collected SDK data. System geocoder handling depends on the device provider; this policy does not promise verified encryption for every provider and device. GT Drive has no account or developer-operated remote user database to delete. Clear storage in Android Settings > Apps > GT Drive, or uninstall the app, to remove local app data. Individual records can be removed where the app provides deletion controls. Uninstalling does not delete exported files, recipient copies or external providers’ logs. Provider retention/deletion is governed by their policies; GT Drive does not promise a 90-day deletion period or a remote deletion service for those records. Contact us with privacy questions."
     },
     {
-      heading: '6. Retention and deletion',
-      body:
-        'We keep no user data on our own servers. Data on your device is removed when you uninstall the app or clear its storage. To ask about anything else, contact us using the address below.',
+      "heading": "6. Intended audience",
+      "body": "GT Drive is intended for adults aged 18 and over and is not directed to children. Configure the dashboard while parked and follow local road rules."
     },
     {
-      heading: '7. Changes to this policy',
-      body:
-        'If we change how data is handled (for example when a paid plan or crash reporting is added), we will update this page and the date above before the change ships.',
-    },
+      "heading": "7. Changes",
+      "body": "We will update this page and its date when the app’s data handling changes. The disclosures here apply to this version; external SDK behavior also depends on the versions and services used."
+    }
   ],
-  contactHeading: 'Contact & Developer',
-  contactBody: 'Developer: Göktuğ Turhan · Email: ',
+  "contactHeading": "Contact & Developer",
+  "contactBody": "Developer: Göktuğ Turhan · Email: "
 };
 
 const tr: Copy = {
-  back: "AlazLab'a Dön",
-  title: 'GT Drive Gizlilik Politikası',
-  updated: 'Son güncelleme: 5 Kasım 2026',
-  intro:
-    "GT Drive (com.alazndy.gtdrive) Android için bir sürüş paneli uygulamasıdır: hız, harita, OBD göstergeleri, yolculuklar, bakım ve yakıt takibi. Kullanıcı hesabı ve kendi sunucusu yoktur. Yaptığı işin neredeyse tamamı cihazında gerçekleşir. Bu sayfa, cihazdan dışarı çıkan az sayıdaki şeyi listeler, böylece karar sen verirsin.",
-  summaryLabel: 'Özet:',
-  summary:
-    'Yolculukların, araçların, bakım kayıtların, yakıt kayıtların, park konumun ve ayarların cihazında kalır. Uygulamada analitik, reklam ve çökme raporlama yoktur.',
-  sections: [
+  "back": "AlazLab’a Dön",
+  "title": "GT Drive Gizlilik Politikası",
+  "updated": "Son güncelleme: 5 Kasım 2026",
+  "intro": "GT Drive (com.alazndy.gtdrive); harita, rota yönlendirmesi, OBD göstergeleri, yolculuk, araç bakımı ve yakıt kayıtları sunan bir Android sürüş panelidir. Kullanıcı hesabı ve geliştiricinin işlettiği veri sunucusu yoktur. Bazı çevrimiçi özellikler aşağıda açıklanan verileri dış hizmet sağlayıcılarına gönderir.",
+  "summaryLabel": "Özet:",
+  "summary": "Araç ve yolculuk kayıtları cihazda saklanır. Bu sürümde reklam, uygulama içi satın alma ve geliştirici tarafından işletilen analitik veya çökme raporlama hizmeti yoktur. Harita ve metin tanıma SDK’ları kendi kullanım, tanılama ve kimlik verilerini toplayabilir.",
+  "sections": [
     {
-      heading: '1. Cihazında kalanlar',
-      body:
-        'Araçların, yolculukların, rotaların, bakım ve yakıt kayıtların, OBD okumaların, park konumun, ayarların ve taradığın fotoğraf ya da metinler yalnızca cihazında saklanır. GT Drive bunları hiçbir yere yüklemez. Navigasyon için okunan bildirim içeriği (bölüm 4) bellekte işlenir, saklanmaz ve gönderilmez.',
+      "heading": "1. Yerel kayıtlar ve isteğe bağlı paylaşım",
+      "body": "Araçlar, yolculuklar, rotalar, OBD okumaları, yakıt ve bakım kayıtları, park kayıtları ve ayarlar cihazında tutulur. Fiş görselleri ve tanınan metinler cihazda işlenir. GT Drive bu yerel kayıtları kendi sunucusuna otomatik yüklemez. Android paylaşımını seçersen oluşturulan dosya ve içerdiği rota veya kayıt bilgileri seçtiğin uygulamaya ya da alıcıya iletilir. Bu şekilde paylaşılan kopyalar GT Drive depolamasının dışındadır."
     },
     {
-      heading: '2. Cihazından çıkanlar',
-      body:
-        'Bu servislerin hiçbirine adın, e-postan, telefon numaran, rehberin veya mesajların verilmez, çünkü uygulamanın bunları bağlayacağı bir hesabı yoktur. GT Drive reklam veya analitik SDK\'sı içermez.',
-      head: ['Özellik', 'Gönderilen yer', 'Ne gönderilir', 'Ne zaman'],
-      rows: [
-        ['Harita', 'Google Maps SDK (Google)', 'Haritayı çizmek için Maps SDK\'sının topladığı veriler (konum, cihaz bilgisi gibi)', 'Yalnızca harita görünürken'],
-        ['Rota arama', 'OSRM herkese açık rota sunucusu (router.project-osrm.org); yer adları için sistem geocoder\'ı', 'Başlattığın rotanın başlangıç ve varış koordinatları ile aradığın yer metni (sistem geocoder\'ı, genellikle Google, bunu alır)', 'Yalnızca uygulama içi navigasyon başlatır veya yer aratırsan'],
-        ['Metin tanıma', 'Google Play hizmetleri ML Kit', 'Metin cihazda tanınır, SDK tanılama ve cihaz kimliği gönderebilir', 'Yalnızca metin okuyan bir özelliği kullanırsan'],
+      "heading": "2. Dış hizmetler ve aktarılan veriler",
+      "body": "Verinin cihaz dışına gönderilmesi, geliştirici veriyi almasa da veri toplama sayılır. Dış hizmet sağlayıcıları IP adresini ve istek bilgilerini alabilir. Yer aramalarına özel bilgi yazmaktan kaçın. Ağ istekleri ilgili özellik veya SDK kullanılırken yapılır; SDK tanılaması yerel araç kayıtlarından ayrıdır.",
+      "head": [
+        "Özellik",
+        "Alıcı",
+        "Veri ve amaç",
+        "Ne zaman"
       ],
+      "rows": [
+        [
+          "Harita",
+          "Google Maps SDK (Google)",
+          "Haritayı göstermek için konum ve harita kamerası istekleri; SDK kimlikleri, cihaz/uygulama bilgileri, IP adresi, harita etkileşimleri ve SDK çökme/tanılama ölçümleri hizmetin çalışması, tanılama ve iyileştirme için işlenebilir.",
+          "Harita ve SDK kullanıldığında"
+        ],
+        [
+          "Yer arama",
+          "Nominatim herkese açık hizmeti (nominatim.openstreetmap.org); cihazın sistem geocoder sağlayıcısı",
+          "Hedefleri bulup sıralamak için arama metni ve varsa mevcut konumdan türetilen arama alanı.",
+          "Yer arandığında veya adres çözümlendiğinde"
+        ],
+        [
+          "Rota hesaplama",
+          "OSRM herkese açık sunucusu (router.project-osrm.org)",
+          "Sürüş rotasını ve rotadan sapma sonrası yeni rotayı hesaplamak için başlangıç ve hedef koordinatları.",
+          "Navigasyon başlatıldığında veya rota yeniden hesaplandığında"
+        ],
+        [
+          "Cadde ve park adresi",
+          "Cihazın sistem geocoder sağlayıcısı",
+          "Okunabilir adres elde etmek için mevcut veya park koordinatları. Sağlayıcı cihaza göre değişir.",
+          "Panel adres çözümlerken veya park yeri kaydedilirken"
+        ],
+        [
+          "Fişten metin tanıma",
+          "Google Play hizmetleri ML Kit",
+          "Görsel ve metin cihazda tanınır. SDK; tanılama ve kullanım analitiği için cihaz/uygulama bilgisi, kurulum veya cihaz kimliği, performans/hata ölçümleri ve özellik kullanım olayları gönderebilir.",
+          "Metin tanıma ve SDK kullanıldığında"
+        ]
+      ]
     },
     {
-      heading: '3. Konum',
-      body:
-        'GT Drive hassas konumunu hız, harita, yolculuk kaydı ve park yerini hatırlamak için kullanır. Yolculuk kaydedilirken Android konum erişimine izin versin diye görünür bildirimli bir ön plan servisi çalışır. Konum cihazında saklanır ve yalnızca bölüm 2\'de anlatıldığı şekilde cihazdan çıkar. Kaydı istediğin zaman durdurabilir, izni Android ayarlarından geri alabilirsin.',
+      "heading": "3. Konum ve ön plan navigasyonu",
+      "body": "Konum; GPS hızı, harita, yolculuk takibi, rota ilerlemesi ve park özellikleri için kullanılır. Verdiğin izne göre hassas veya yaklaşık konum kullanılabilir; bazı özellikler hassas konum gerektirir. Senin başlattığın rota navigasyonu için görünür navigasyon bildirimi ve Durdur eylemi sunan bir konum ön plan servisi başlatılır. Bu açıklama her yolculuk kaydının bu servis tarafından sürdürüldüğü anlamına gelmez. Navigasyonu durdurabilir, Android ayarlarından konum iznini kaldırabilirsin. Koordinatlar bölüm 2’deki çevrimiçi hizmetler için cihazdan çıkabilir."
     },
     {
-      heading: '4. İzinler ve neden istendikleri',
-      body: 'Herhangi bir izni Android ayarlarından geri alabilirsin. İlgili özellik çalışmaz, uygulamanın geri kalanı çalışmaya devam eder.',
-      head: ['İzin', 'Ne için', 'Cihazdan çıkar mı?'],
-      rows: [
-        ['Konum (hassas ve yaklaşık), ön plan servisi konumu', 'Hız, harita, yolculuk kaydı, park yerini hatırlama', 'Yalnızca harita ve rota arama, bkz. bölüm 2'],
-        ['Bluetooth', "OBD adaptörüne bağlanma, aracın Bluetooth'unu algılayıp park yerini kaydetme", 'Hayır'],
-        ['Kamera', 'Kamera özellikleri ve metin tarama', 'Hayır'],
-        ['Telefon (arama)', 'Uygulamadan seçtiğin bir kişiyi arama', 'Hayır'],
-        ['Bildirimler', 'Yolculuk kaydı bildirimini göstermek', 'Hayır'],
-        ['Bildirim erişimi', 'Navigasyon uygulamanın bildirimini (dönüş, mesafe, varış süresi) ve şu an çalan medya bilgisini panelde göstermek. Yalnızca bunlar kullanılır, diğer bildirimler yok sayılır ve hiçbir şey saklanmaz', 'Hayır'],
-        ['İnternet ve ağ durumu', 'Harita karoları ve rota arama', 'Bkz. bölüm 2'],
+      "heading": "4. İzinler ve bildirim erişimi",
+      "body": "İzinleri reddedebilir veya Android ayarlarından kaldırabilirsin. İlgili özellik çalışmayabilir. Hesap veya giriş gerekmez.",
+      "head": [
+        "İzin",
+        "Amaç",
+        "İşleme"
       ],
+      "rows": [
+        [
+          "Konum; ön plan servisi konumu",
+          "Hız, harita, yolculuk, navigasyon ve park",
+          "Yerel kayıtlar ve bölüm 2’deki aktarımlar"
+        ],
+        [
+          "Bluetooth bağlantı/tarama",
+          "Uyumlu OBD adaptörünü bulup bağlanma ve seçili araç Bluetooth bağlantısını tanıma",
+          "OBD okumaları yerel işlenir"
+        ],
+        [
+          "Kamera",
+          "Yakıt kaydı için fiş metnini tarama",
+          "Görsel cihazda tanınır; SDK tanılaması yukarıda açıklanır"
+        ],
+        [
+          "Telefon (arama)",
+          "Ortak sürüş modülünde sunulduğu durumlarda doğrudan arama eylemleri",
+          "Bu izin arama günlüğü veya SMS erişimi vermez. Bu sürüm telefon numaralarını veya arama geçmişini yüklemez."
+        ],
+        [
+          "Bildirimler",
+          "Devam eden navigasyon ve bakım hatırlatmaları",
+          "Cihazında gösterilir"
+        ],
+        [
+          "Bildirim erişimi",
+          "Desteklenen navigasyon bildirimlerinden dönüş, mesafe, varış zamanı ve tanınan trafik uyarılarını isteğe bağlı okuma",
+          "Dinleyici navigasyon uygulama paketlerini filtreler, diğer bildirimleri yok sayar; yönlendirme içeriğini bellekte işler, yüklemez ve uygulama veritabanına yazmaz. Bu bağımsız sürüm, bu dinleyiciyle medya bildirimlerini okumaz."
+        ],
+        [
+          "İnternet/ağ durumu",
+          "Çevrimiçi harita, yer/adres arama, rota hesaplama ve SDK iletişimi",
+          "Aktarımlar bölüm 2’de açıklanır"
+        ]
+      ]
     },
     {
-      heading: '5. Çocuklar',
-      body: 'GT Drive 13 yaşın altındaki çocuklara yönelik değildir ve onlardan bilerek veri toplamaz.',
+      "heading": "5. Güvenlik, saklama ve silme",
+      "body": "OSRM ve Nominatim istekleri HTTPS kullanır. ML Kit, topladığı SDK verileri için HTTPS kullandığını belgeler. Sistem geocoder işleyişi cihazın sağlayıcısına bağlıdır; bu politika her sağlayıcı ve cihaz için şifrelemenin doğrulandığını taahhüt etmez. GT Drive’da hesap veya silinecek, geliştirici tarafından işletilen uzak kullanıcı veritabanı yoktur. Yerel uygulama verilerini silmek için Android Ayarlar > Uygulamalar > GT Drive üzerinden depolamayı temizle veya uygulamayı kaldır. Uygulamada silme kontrolü sunulan kayıtlar ayrıca silinebilir. Kaldırma işlemi dışa aktarılan dosyaları, alıcı kopyalarını veya dış sağlayıcıların kayıtlarını silmez. Sağlayıcıların saklama ve silme işlemleri kendi politikalarına tabidir; GT Drive bu veriler için 90 günde silme veya uzaktan silme hizmeti taahhüt etmez. Gizlilik soruların için bize ulaşabilirsin."
     },
     {
-      heading: '6. Saklama ve silme',
-      body:
-        'Kendi sunucularımızda hiçbir kullanıcı verisi tutmayız. Cihazındaki veriler uygulamayı kaldırdığında ya da depolamasını temizlediğinde silinir. Başka bir konuda sormak için aşağıdaki adresle iletişime geç.',
+      "heading": "6. Hedef kitle",
+      "body": "GT Drive, 18 yaş ve üzeri yetişkinlere yöneliktir; çocukları hedeflemez. Paneli park halindeyken ayarla ve yerel trafik kurallarına uy."
     },
     {
-      heading: '7. Bu politikadaki değişiklikler',
-      body:
-        'Veri işleme şeklimiz değişirse (örneğin ücretli plan veya çökme raporlama eklenirse) değişiklik yayına girmeden önce bu sayfayı ve yukarıdaki tarihi güncelleriz.',
-    },
+      "heading": "7. Değişiklikler",
+      "body": "Uygulamanın veri işleme şekli değiştiğinde bu sayfayı ve tarihini güncelleyeceğiz. Açıklamalar bu sürüm için geçerlidir; dış SDK davranışı kullanılan sürümlere ve hizmetlere de bağlıdır."
+    }
   ],
-  contactHeading: 'İletişim ve Geliştirici',
-  contactBody: 'Geliştirici: Göktuğ Turhan · E-posta: ',
+  "contactHeading": "İletişim ve Geliştirici",
+  "contactBody": "Geliştirici: Göktuğ Turhan · E-posta: "
 };
 
 const COPY: Record<string, Copy> = { en, tr };
