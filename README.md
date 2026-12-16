@@ -34,7 +34,7 @@ The shared route at `/proje/[slug]` renders these sections only when real data e
 Projects that should not appear on AlazLab are listed in `HIDDEN_PROJECT_SLUGS` in
 `src/lib/markdown.ts`. The shared project loader applies this exclusion to the
 catalog, project routes, navigation, Spotlight search data, and sitemap generation.
-The source Markdown and media remain in the repository for archival purposes.
+The source Markdown remains in the repository for archival purposes; their images are not published.
 
 ### GT Launcher release history
 

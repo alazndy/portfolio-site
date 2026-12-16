@@ -7,6 +7,11 @@ export async function generateStaticParams() {
   return [{ lang: 'tr' }, { lang: 'en' }];
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return { alternates: { canonical: `/${lang}/muhendislik` } };
+}
+
 export default async function MuhendislikPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const isEn = lang === 'en';

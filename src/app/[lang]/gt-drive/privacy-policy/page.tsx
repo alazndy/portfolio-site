@@ -271,6 +271,11 @@ const tr: Copy = {
 
 const COPY: Record<string, Copy> = { en, tr };
 
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return { alternates: { canonical: `/${lang}/gt-drive/privacy-policy` } };
+}
+
 export default async function GTDrivePrivacyPolicy({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const copy = lang === 'en' ? en : COPY[lang] ?? tr;

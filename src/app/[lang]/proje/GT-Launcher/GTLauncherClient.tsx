@@ -392,7 +392,7 @@ export function GTLauncherClient({ version }: GTLauncherClientProps) {
       desc: isEn
         ? 'Direct physical drag-and-drop widget arrangement with collision physics, snap-to-grid ergonomics, and real-time live layout re-calculation.'
         : 'Çarpışma fiziği, ızgaraya yapışma ergonomisi ve gerçek zamanlı düzen hesaplaması ile doğrudan fiziksel sürükle-bırak kart yerleşimi.',
-      gif: '/projects/GT-Launcher/grid-drag-resize.gif',
+      gif: '/projects/GT-Launcher/assets/navigation/grid-drag-resize.gif',
       icon: Sliders,
       color: 'text-apple-green',
       bg: 'bg-green-500/10',

@@ -233,7 +233,7 @@ export function getProjectWikiDocs(slug: string, lang: string = 'tr'): ProjectWi
 
     const filePath = path.join(projectDocsDir, actualFile);
     const raw = fs.readFileSync(filePath, 'utf8');
-    const { content } = matter(raw);
+    const content = matter(raw).content.replaceAll('](assets/', `](/projects/${slug}/assets/`);
 
     // Extract first # heading as title, fallback to file name
     const headingMatch = content.match(/^#\s+([^\n\r]+)/m);

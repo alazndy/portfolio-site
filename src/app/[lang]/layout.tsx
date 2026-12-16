@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { Providers } from "@/components/providers";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
@@ -35,13 +35,11 @@ export const metadata: Metadata = {
     description: 'Independent software products for mobile, desktop, and web, with tools for technical workflows.',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-  alternates: { canonical: 'https://alazlab.com' },
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 const jsonLd = {
@@ -69,11 +67,19 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Without this, any unknown top-level path (e.g. /old-file.apk) renders the home page with 200.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ lang: 'tr' }, { lang: 'en' }];
+}
+
+export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const lang = (await params).lang === 'en' ? 'en' : 'tr';
   const projects = getAllProjects();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang={lang} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

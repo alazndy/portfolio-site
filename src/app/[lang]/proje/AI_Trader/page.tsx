@@ -9,10 +9,15 @@ export async function generateStaticParams() {
   return [{ lang: 'tr' }, { lang: 'en' }];
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return { alternates: { canonical: `/${lang}/proje/AI_Trader` } };
+}
+
 export default async function AITraderPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const isEn = lang === 'en';
-  const project = getProjectBySlug('AI_Trader');
+  const project = getProjectBySlug('AI_Trader', lang);
   const contentHtml = await marked.parse(project?.content || '');
 
   return (
