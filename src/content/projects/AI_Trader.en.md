@@ -7,10 +7,10 @@ status: "Active"
 summary: "An experimental private trading platform: a FastAPI market data and strategy backend with Next.js dashboards for indicators, strategies, backtests and paper trading."
 techStack: [Python, FastAPI, pandas, NumPy, scikit-learn, XGBoost, CCXT, yfinance, Firebase, Next.js 16, React 19, TypeScript, Lightweight Charts]
 date: 2025-11-20
-github: https://github.com/alazndy/AI-Trader
+github: https://github.com/alazndy/TrAIder
 manuals:
   - title: "AI Trader README"
-    href: "https://github.com/alazndy/AI-Trader/blob/master/README.md"
+    href: "https://github.com/alazndy/TrAIder/blob/HEAD/README.md"
     description: "Project start and development commands."
     format: "Markdown"
 gallery:

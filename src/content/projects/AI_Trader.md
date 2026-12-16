@@ -7,10 +7,10 @@ status: "Active"
 summary: "FastAPI tabanlı piyasa veri ve strateji backend’i ile Next.js dashboardlarını birleştiren; gösterge, strateji, backtest ve paper-trading akışlarını deneysel olarak yöneten özel trading platformu."
 techStack: [Python, FastAPI, pandas, NumPy, scikit-learn, XGBoost, CCXT, yfinance, Firebase, Next.js 16, React 19, TypeScript, Lightweight Charts]
 date: 2025-11-20
-github: https://github.com/alazndy/AI-Trader
+github: https://github.com/alazndy/TrAIder
 manuals:
   - title: "AI Trader README"
-    href: "https://github.com/alazndy/AI-Trader/blob/master/README.md"
+    href: "https://github.com/alazndy/TrAIder/blob/HEAD/README.md"
     description: "Repository başlangıç ve geliştirme komutları."
     format: "Markdown"
 gallery:

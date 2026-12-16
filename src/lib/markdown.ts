@@ -12,6 +12,8 @@ const HIDDEN_PROJECT_SLUGS = new Set([
   'UCC-APP',
   'UniControl',
   'adctasarm-com',
+  // Source code for the described firmware was not found; publish again once it is located.
+  'Radar-Firmware',
   // Stub records with no real content yet; remove a slug to publish it again.
   'AkortAPP',
   'AkortAPP-Akort',

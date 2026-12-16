@@ -168,3 +168,4 @@
 
 - [2026-12-16] [Claude Kaira]: Audit fixes on branch chore/audit-fixes. Next 16.5.2. Per-page canonical and html lang (root layout is now app/[lang]/layout.tsx). Unknown paths return 404. Removed old APKs, orphan components, UniControl route, one-off root scripts, duplicate GIFs. Fixed wiki image paths.
 - [2026-12-16] [Claude Kaira]: Content pass. Hid 22 stub projects (HIDDEN_PROJECT_SLUGS). Rewrote English project texts from Turkish. Updated GT-Launcher, GTab, R-AI-OS, Weave, ENV-I from their repos. Removed links that returned 404.
+- [2026-12-17] [Claude Kaira]: Checked project texts against source code. AI Trader now links to TrAIder. localhostmonitor text rewritten from code. tek-ui links to npm. Radar-Firmware hidden (source not found).

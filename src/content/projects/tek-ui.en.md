@@ -7,6 +7,11 @@ status: "Stable"
 summary: "A React and TypeScript FUI component library and design system with native CSS themes, developed as GT-UI for T-Ecosystem interfaces."
 techStack: [React 19, TypeScript, Native CSS, Vite, Storybook, Vitest, Framer Motion, Lucide React, pnpm]
 date: 2025-08-01
+manuals:
+  - title: "npm package"
+    href: "https://www.npmjs.com/package/@alazndy/gt-ui"
+    description: "Published @alazndy/gt-ui package."
+    format: "npm"
 gallery:
   - src: "/projects/tek-ui.png"
     alt: "GT-UI retro-industrial component library"

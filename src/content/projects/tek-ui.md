@@ -7,6 +7,11 @@ status: "Stable"
 summary: "T-Ecosystem arayüzleri için GT-UI adıyla geliştirilen; React ve TypeScript tabanlı, native CSS temalı FUI component library ve design system."
 techStack: [React 19, TypeScript, Native CSS, Vite, Storybook, Vitest, Framer Motion, Lucide React, pnpm]
 date: 2025-08-01
+manuals:
+  - title: "npm paketi"
+    href: "https://www.npmjs.com/package/@alazndy/gt-ui"
+    description: "Yayınlanmış @alazndy/gt-ui paketi."
+    format: "npm"
 gallery:
   - src: "/projects/tek-ui.png"
     alt: "GT-UI retro-industrial component library"
