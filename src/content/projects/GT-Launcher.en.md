@@ -35,7 +35,7 @@ techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gs
 
 ## Overview
 
-GT-Launcher is an Android home screen application built entirely with Kotlin and Jetpack Compose, designed as an ergonomic, ultra-fast mobile productivity workspace.
+GT-Launcher is an Android home screen application built entirely with Kotlin and Jetpack Compose for people who want to program their own home screen.
 
 ### Core Architecture
 
@@ -44,12 +44,6 @@ GT-Launcher is an Android home screen application built entirely with Kotlin and
 - **Theme Engine:** 6 visual styles (Flat, Glass, Neobrutalism, Claymorphism, Minimalism, Neon), 12 color palettes, and live theme automation by clock/battery/weather
 - **OmniSearch:** Web, Play Store, installed apps, contacts, and system settings, all running concurrently from one command bar
 - **Drive Mode:** OBD-II BLE live telemetry, GPS speedometer, audio spectrum, and OCR fuel-receipt scanning in a landscape cockpit HUD
-
-### Performance Benchmarks
-
-- **Cold Startup:** < 180 ms on modern Android 14+ devices
-- **Memory Footprint:** < 45 MB resident memory in background idle
-- **Frame Rate:** Consistent 120 FPS scrolling across app drawers and widget grids
 
 ---
 

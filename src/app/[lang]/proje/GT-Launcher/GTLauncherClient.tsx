@@ -576,14 +576,14 @@ export function GTLauncherClient({ version }: GTLauncherClientProps) {
           <div className="flex items-center gap-2.5 flex-wrap">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-bold bg-blue-500/10 text-apple-blue border border-blue-500/20">
               <Smartphone className="w-3.5 h-3.5" />
-              Android 12+ · Jetpack Compose
+              Android 10+ · Jetpack Compose
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono bg-muted text-foreground/80 border border-border">
-              {version || 'v4.2.15'} Latest
+              {version || 'v4.57.1'} Latest
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono text-apple-green bg-green-500/10 border border-green-500/20">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Google Play Verified
+              {isEn ? 'On Google Play' : "Google Play'de"}
             </span>
           </div>
 
@@ -593,7 +593,7 @@ export function GTLauncherClient({ version }: GTLauncherClientProps) {
 
           <p className="text-base sm:text-xl text-muted-foreground leading-relaxed font-normal max-w-2xl">
             {isEn
-              ? 'A modular Android home screen ecosystem with a capability-based card builder, sub-millisecond OmniSearch, and OBD-II vehicle HUD telemetry.'
+              ? 'A modular Android home screen ecosystem with a capability-based card builder, OmniSearch, and OBD-II vehicle HUD telemetry.'
               : 'Tamamen modüler kart sistemine sahip Android ana ekran ekosistemi: 5 sekmeli kart üretici, anlık OmniSearch ve OBD-II araç HUD telemetrisi.'}
           </p>
         </div>
@@ -615,20 +615,20 @@ export function GTLauncherClient({ version }: GTLauncherClientProps) {
         {/* Hardware & Engineering Performance Pillars */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-border text-xs">
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-lcars-gold font-mono">&lt; 180 ms</div>
-            <div className="text-muted-foreground mt-0.5">{isEn ? 'Cold Startup' : 'Soğuk Başlatma'}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-lcars-gold font-mono">10</div>
+            <div className="text-muted-foreground mt-0.5">{isEn ? 'Languages' : 'Dil'}</div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-apple-green font-mono">120 FPS</div>
-            <div className="text-muted-foreground mt-0.5">{isEn ? 'Compose Render Loop' : 'Akıcı Yenileme'}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-apple-green font-mono">OBD-II</div>
+            <div className="text-muted-foreground mt-0.5">{isEn ? 'Classic Bluetooth and BLE' : 'Klasik Bluetooth ve BLE'}</div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-apple-orange font-mono">&lt; 45 MB</div>
-            <div className="text-muted-foreground mt-0.5">{isEn ? 'Idle Memory' : 'Boşta RAM Tüketimi'}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-apple-orange font-mono">4</div>
+            <div className="text-muted-foreground mt-0.5">{isEn ? 'Swipe directions per card' : 'Kart başına kaydırma yönü'}</div>
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-apple-purple font-mono">100%</div>
-            <div className="text-muted-foreground mt-0.5">{isEn ? 'Local & Private' : 'Yerel Depolama'}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-apple-purple font-mono">Android 10+</div>
+            <div className="text-muted-foreground mt-0.5">{isEn ? 'Phones, tablets, foldables' : 'Telefon, tablet, katlanabilir'}</div>
           </div>
         </div>
       </section>
