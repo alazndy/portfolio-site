@@ -5,7 +5,6 @@ category: "Mobil & Oyun"
 area: "lab"
 status: "Early"
 date: "2026-10-01"
-github: "https://github.com/gturhan71/infassist"
 live: "https://alazlab.com/infassist"
 gallery:
   - src: "/projects/InfAssist/tr/01-inbox.png"
@@ -57,4 +56,3 @@ Android sürümü `1.0.2` kapalı test hazırlığındadır; henüz herkese aç�
 
 - [Türkçe Gizlilik Politikası](https://alazlab.com/tr/infassist/privacy-policy)
 - [Privacy Policy in English](https://alazlab.com/en/infassist/privacy-policy)
-- [Kaynak kodu GitHub'da görüntüle](https://github.com/gturhan71/infassist)

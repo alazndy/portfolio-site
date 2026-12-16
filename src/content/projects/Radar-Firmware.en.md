@@ -3,10 +3,22 @@ image: "/projects/Radar-Firmware.png"
 title: "Radar Firmware"
 category: "AI & Veri"
 status: "Pending"
-summary: "Bare-metal C firmware for 24GHz and 77GHz automotive millimeter-wave radar signal processing."
+summary: "Firmware and visualisation tools for vehicle radar sensors on ESP32-S3, with CAN bus reception and a Nextion display."
 techStack: ["C++", "Arduino"]
 ---
 
 ## Overview
 
-Embedded radar DSP firmware responsible for raw chirp processing, FFT distance estimation, and target tracking over CAN-bus interfaces.
+A collection of embedded firmware and visualisation tools for vehicle radar systems on ESP32-S3. It covers several iterations: Nextion HMI display integration and Python render scripts for a PC.
+
+## Features
+
+- Distance and angle readings from a vehicle radar sensor
+- Real-time display on a Nextion HMI touch screen
+- Radar data reception over CAN bus (TWAI driver)
+- Python visualisation and debug tools for PC
+- Iterations for different hardware revisions
+
+## Technology
+
+C++ (Arduino framework), ESP32-S3, CAN bus, UART, Nextion HMI and Python 3.

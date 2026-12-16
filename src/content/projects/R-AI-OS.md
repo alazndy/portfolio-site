@@ -4,7 +4,7 @@ title: "R-AI-OS"
 category: "Security"
 area: "lab"
 status: "Active"
-version: "v3.9.0"
+version: "v3.11.0"
 summary: "Rust tabanlı, yapay zekâ ajanlarını güvenlik politikaları, denetlenebilir audit ledger, context yönetimi ve çoklu protokol arayüzü altında koordine eden local control plane."
 techStack: [Rust, Tokio, Ratatui, Axum, SQLite, MCP, fastembed, WebSocket, TCP]
 github: https://github.com/alazndy/R-AI-OS
@@ -38,12 +38,14 @@ R-AI-OS, Claude Code, Codex CLI, OpenCode, Antigravity ve MCP uyumlu ajanları y
 
 ## Güvenlik Kernel’i
 
-- **Filesystem jail:** Workspace sınırı ve path canonicalization ile kapsam dışı dosya erişimini engelleme.
+- **Dosya sınırı:** Kernel üzerinden geçen çağrılarda workspace dışı yolları reddetme.
 - **Policy manager:** Araç çağrılarını allow/deny/confirm kurallarıyla değerlendirme.
 - **Audit chain:** Kararları SHA-256 hash zincirli SQLite ledger’a yazma.
 - **Egress filter:** HTTP/HTTPS alan adlarını allowlist yaklaşımıyla sınırlandırma.
 - **Redaction:** Secret ve PII benzeri değerleri log/telemetriye girmeden maskeleme.
 - **Session auth:** Yerel HTTP API için Bearer token ve Host doğrulaması.
+
+> **Kapsam:** R-AI-OS bir politika vekilidir, işletim sistemi sandbox'ı değildir. Yalnızca kendisi üzerinden geçen çağrıları denetler. İzolasyon gerekiyorsa ajanı bir container ya da VM içinde çalıştırın.
 
 ## Protokoller ve Arayüzler
 
@@ -71,4 +73,4 @@ Kurulum ve işletim sistemi özel adımlar için repository’nin `docs/WIKI/05-
 
 ## Durum
 
-Aktif geliştirme. Repository sürümü v3.9.0 olarak işaretli; security kernel, daemon, CLI, MCP/TUI ve ajan koordinasyon parçaları mevcut, yeni operational hardening çalışmaları devam ediyor.
+Aktif geliştirme. Güncel sürüm v3.11.0; security kernel, daemon, CLI, MCP/TUI ve ajan koordinasyon parçaları mevcut, yeni operational hardening çalışmaları devam ediyor.

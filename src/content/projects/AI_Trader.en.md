@@ -4,31 +4,34 @@ title: "AI Trader"
 category: "AI & Finance"
 area: "lab"
 status: "Active"
-summary: "Algorithmic trading pipeline and quantitative risk analysis engine powered by machine learning models and asynchronous WebSocket feeds."
+summary: "An experimental private trading platform: a FastAPI market data and strategy backend with Next.js dashboards for indicators, strategies, backtests and paper trading."
 techStack: [Python, FastAPI, pandas, NumPy, scikit-learn, XGBoost, CCXT, yfinance, Firebase, Next.js 16, React 19, TypeScript, Lightweight Charts]
 date: 2025-11-20
 github: https://github.com/alazndy/AI-Trader
 manuals:
   - title: "AI Trader README"
     href: "https://github.com/alazndy/AI-Trader/blob/master/README.md"
-    description: "Repository başlangıç ve geliştirme komutları."
-    format: "Markdown"
-  - title: "Deployment Guide"
-    href: "https://github.com/alazndy/AI-Trader/blob/master/DEPLOYMENT.md"
-    description: "Backend/frontend dağıtım yapısı ve gerekli ortam değişkenleri için proje notu."
+    description: "Project start and development commands."
     format: "Markdown"
 gallery:
   - src: "/projects/AI_Trader.png"
-    alt: "AI Trader piyasa analiz dashboardu"
-    caption: "Piyasa verisi, strateji sonuçları ve işlem kayıtları için dashboard konsepti."
+    alt: "AI Trader market analysis dashboard"
+    caption: "Dashboard concept for market data, strategy results and trade records."
 ---
 
 ## Overview
 
-AI Trader is an automated quantitative trading and risk monitoring platform designed for real-time market data evaluation.
+AI Trader is an experimental full-stack platform that reads market data and analyses it with technical indicators and strategies. FastAPI serves the backend; the dashboards are Next.js applications.
 
-### Core Features
+## Backend
 
-- **Signal Engine:** Multi-timeframe order book parsing and quantitative momentum calculations.
-- **Risk Management:** Dynamic stop-loss execution, maximum drawdown safeguards, and capital allocation guards.
-- **Architecture:** Asynchronous event-driven pipeline capable of sub-millisecond tick ingestion over persistent WebSockets.
+- **Market data:** Binance ticker and OHLCV data through CCXT, plus yfinance helpers.
+- **Indicators:** RSI with BUY/SELL/NEUTRAL signals.
+- **Strategies:** Analysis for a chosen symbol, timeframe and parameters.
+- **Backtest:** Runs a strategy on historical data and saves the result to Firebase.
+- **Paper trading:** A simulation loop with signal records.
+- **Dashboard API:** Lists signal and trade history.
+
+## Status
+
+Active development. This page makes no claim about real-money performance or profit and is not investment advice.

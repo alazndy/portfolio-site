@@ -13,10 +13,6 @@ manuals:
     href: "https://github.com/alazndy/AI-Trader/blob/master/README.md"
     description: "Repository başlangıç ve geliştirme komutları."
     format: "Markdown"
-  - title: "Deployment Guide"
-    href: "https://github.com/alazndy/AI-Trader/blob/master/DEPLOYMENT.md"
-    description: "Backend/frontend dağıtım yapısı ve gerekli ortam değişkenleri için proje notu."
-    format: "Markdown"
 gallery:
   - src: "/projects/AI_Trader.png"
     alt: "AI Trader piyasa analiz dashboardu"

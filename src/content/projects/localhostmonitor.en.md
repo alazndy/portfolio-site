@@ -3,10 +3,25 @@ image: "/projects/localhostmonitor.png"
 title: "localhostmonitor"
 category: "UI Altyapısı"
 status: "Active"
-summary: "Developer utility for tracking active localhost ports, active background processes, and memory consumption."
+summary: "A lightweight desktop app built with Tauri that shows CPU, RAM, disk and network usage in real time."
 techStack: ["Tauri", "Rust", "React 19", "Framer Motion"]
 ---
 
 ## Overview
 
-A lightweight menu-bar and CLI tool that scans listening TCP ports, identifies zombie development servers, and frees occupied network ports with a single command.
+localhostmonitor is a lightweight desktop application that monitors CPU, RAM, disk and network in real time. Tauri's Rust backend uses much less memory and disk space than Electron.
+
+## Features
+
+- Live CPU, RAM, disk and network metrics
+- Rust backend through Tauri
+- Animated interface with Framer Motion
+- Tailwind CSS and lucide-react interface in TypeScript
+
+## Development
+
+```bash
+pnpm install
+pnpm tauri dev
+pnpm tauri build
+```

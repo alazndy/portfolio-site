@@ -28,14 +28,14 @@ gallery:
   - src: "/projects/GT-Launcher/assets/omni-terminal/search-mixed-results.gif"
     alt: "Omni-Terminal karma arama motoru"
     caption: "OmniSearch — Web, Play Store, uygulamalar ve sistem ayarları tek komuta kutusunda."
-version: "v4.18.1"
+version: "v4.57.15"
 summary: "A fully modular Android home screen with a capability-based card builder, an OmniSearch command deck, the Slide List app drawer, and an OBD-II-powered Drive Mode."
 techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gson", "Material3"]
 ---
 
 ## Overview
 
-GT-Launcher is an open-source Android home screen application built entirely with Kotlin and Jetpack Compose, designed as an ergonomic, ultra-fast mobile productivity workspace.
+GT-Launcher is an Android home screen application built entirely with Kotlin and Jetpack Compose, designed as an ergonomic, ultra-fast mobile productivity workspace.
 
 ### Core Architecture
 
@@ -53,7 +53,7 @@ GT-Launcher is an open-source Android home screen application built entirely wit
 
 ---
 
-## Recent Updates (v4.15 → v4.18.1)
+## Highlights
 
 - **Gesture Input & Combo Link:** turn a shape drawn on a card (circle, triangle, checkmark, four arrows) into an action via a from-scratch $1 Unistroke recognizer, or hold one card and swipe a second, linked card to fire a bound action.
 - **Tasker & MacroDroid, Both Directions:** trigger a Tasker task or MacroDroid macro from a card or gesture — or drive GT-Launcher itself from an external automation (load a preset, toggle Drive Mode/sidebar, launch a specific app).

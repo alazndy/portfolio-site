@@ -6,7 +6,7 @@ area: lab
 status: Live
 version: v4.3.0
 summary: A highly customizable new tab page for Chrome with Google Tasks, Calendar, and Weather integration — all in a modular drag-and-drop grid.
-techStack: [JavaScript, Chrome Extension API, Google OAuth 2.0, Google Tasks API, Google Calendar API, HTML/CSS]
+techStack: [React 19, TypeScript, Vite, Chrome Extension Manifest V3, Google OAuth 2.0, Google Tasks API, Google Calendar API]
 date: 2026-01-10
 github: https://github.com/alazndy/GTab
 live: https://chromewebstore.google.com/detail/gtab-ki%C5%9Fiselle%C5%9Ftirilebili/ablekgbicginadinndchdojklkojgbdb
@@ -16,24 +16,22 @@ gallery:
     caption: "Modüler widget ızgarası ve kişiselleştirilebilir yeni sekme deneyimi."
 ---
 
-## Overview
+## Genel Bakış
 
-GTab replaces Chrome's default new tab page with a fully customizable, widget-based dashboard. Every widget is resizable, draggable, and togglable — you build the layout that works for you.
+GTab, Chrome'un varsayılan yeni sekme sayfasını widget tabanlı, özelleştirilebilir bir panoyla değiştirir.
 
-## Key Features
+## Özellikler
 
-- **Modular Grid Layout** — Freely resize and rearrange widgets using a drag-and-drop interface.
-- **Google Tasks Integration** — View and manage your task lists directly from the new tab, with real-time sync via Google Tasks API.
-- **Google Calendar** — See today's events and upcoming meetings at a glance.
-- **Weather Widget** — Live weather data based on your location.
-- **Privacy First** — All data is stored locally or synced directly via Google APIs. No third-party servers, no tracking.
+- **Modüler ızgara:** Widget'ları sürükle-bırak ile taşı ve boyutlandır.
+- **Google Tasks ve Calendar:** Görevlerin ve ajandan yeni sekmede.
+- **Hava durumu:** Open-Meteo üzerinden.
+- **Pomodoro ve hızlı notlar.**
+- **Kısayollar:** Klasörler, gruplar ve anlık filtreleme.
 
-## Technical Details
+## Veri ve Gizlilik
 
-Built as a standard Chrome Extension (Manifest V3) using vanilla JavaScript and CSS. OAuth 2.0 is handled through Chrome's identity API, ensuring secure token management without exposing credentials. All API calls go directly from the extension to Google's servers.
+GTab'in kendi sunucusu yoktur. Ayarlar tarayıcıda saklanır; widget'lar veriyi doğrudan ilgili servisten (Google API'leri, hava ve finans servisleri) alır. Ayrıntı için gizlilik politikasına bak.
 
-The layout engine uses CSS Grid with persisted user configurations saved in `chrome.storage.sync`, so settings follow you across devices.
+## Teknik Yapı
 
-## Status
-
-Live on the Chrome Web Store. Verified by Google for Tasks and Calendar OAuth scopes.
+React 19, TypeScript ve Vite ile yazılmış bir Manifest V3 Chrome eklentisi.

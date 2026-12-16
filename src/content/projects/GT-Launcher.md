@@ -34,7 +34,7 @@ gallery:
   - src: "/projects/GT-Launcher/assets/omni-terminal/search-mixed-results.gif"
     alt: "Omni-Terminal karma arama motoru"
     caption: "OmniSearch — Web, Play Store, uygulamalar ve sistem ayarları tek komuta kutusunda."
-version: "v4.18.1"
+version: "v4.57.15"
 summary: "Tamamen modüler kart sistemine sahip bir Android ana ekranı: kapasite tabanlı kart üretici, OmniSearch komuta güvertesi, Slide List uygulama çekmecesi ve OBD-II destekli Drive Mode ile."
 techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gson", "Material3"]
 ---
@@ -71,7 +71,7 @@ techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gs
 
 ---
 
-##  Son Güncellemeler (v4.15 → v4.18.1)
+##  Öne Çıkan Yetenekler
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-10 not-prose">
   <div class="p-6 rounded-2xl bg-white/[0.025] border border-white/8 hover:bg-white/[0.04] transition-colors">
@@ -99,7 +99,7 @@ techStack: ["Kotlin", "Jetpack Compose", "Room", "OBD-II BLE", "ML Kit OCR", "Gs
   </div>
 </div>
 
-**Ayrıca bu döngüde:** Calculator, Water Intake, Focus Timer ve Voice Memo kartları; Quick Toggles (Wi-Fi/Bluetooth/DND) ve Favorite Contacts kartları; anlık pil yüzdesi (broadcast tabanlı, artık 5 saniyelik polling yok); ve kart başına bağımsız görsel stil override'ı.
+**Ayrıca:** Calculator, Water Intake, Focus Timer ve Voice Memo kartları; Quick Toggles (Wi-Fi/Bluetooth/DND) ve Favorite Contacts kartları; anlık pil yüzdesi (broadcast tabanlı, artık 5 saniyelik polling yok); ve kart başına bağımsız görsel stil override'ı.
 
 ---
 
@@ -120,12 +120,11 @@ UCCS kart mimarisi, 6 görsel stil motoru, dinamik ızgara, OmniSearch komuta g�
 > [!TIP]
 > En iyi deneyim için Android 10+ bir cihaz önerilir. Drive Mode için vLinker iCar Pro (veya uyumlu bir ELM327 BLE adaptörü) tavsiye edilir.
 
-1. **İndir:** Sayfa başındaki veya aşağıdaki **İndirmeler** bölümünden en güncel APK'yı indirin.
-2. **Yükle:** Bilinmeyen kaynaklardan yükleme izni vererek APK kurulumunu tamamlayın.
-3. **İlk Kurulum:** Bridge Configuration akışında izinleri tanımlayın; hazır bir preset seçin ya da Guided Setup ile ilk kartınızı oluşturun.
-4. **Ana Ekran Uygulaması Yap:** Android'in "Varsayılan uygulamalar → Ana Ekran" ayarından GT-Launcher'ı seçin.
-5. **Kişiselleştir:** Engineering Panel → Görünüm'den görsel stilinizi ve renginizi belirleyin; Sistem → Yedekleme'den profilinizi güvene alın.
-6. **Başla:** "Space, the final frontier..."
+1. **İndir:** [Google Play Store](https://play.google.com/store/apps/details?id=com.alazndy.gtlauncher) üzerinden GT-Launcher'ı kurun.
+2. **İlk Kurulum:** Bridge Configuration akışında izinleri tanımlayın; hazır bir preset seçin ya da Guided Setup ile ilk kartınızı oluşturun.
+3. **Ana Ekran Uygulaması Yap:** Android'in "Varsayılan uygulamalar → Ana Ekran" ayarından GT-Launcher'ı seçin.
+4. **Kişiselleştir:** Engineering Panel → Görünüm'den görsel stilinizi ve renginizi belirleyin; Sistem → Yedekleme'den profilinizi güvene alın.
+5. **Başla:** "Space, the final frontier..."
 
 ---
 

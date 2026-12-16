@@ -4,18 +4,25 @@ title: ENV-I
 category: Web & Apps
 area: lab
 status: Active
-summary: "Industrial inventory and stock management platform featuring lot tracking, barcode scanning, and multi-language support."
+summary: "The inventory and stock management module of the T-Ecosystem: lot tracking, warehouse locations, purchasing and offline-capable PWA."
 techStack: [Next.js 16, React 19, TypeScript, Tailwind v4, Zustand, Firebase Firestore, next-intl, Capacitor, Electron]
 date: 2025-12-01
-github: https://github.com/alazndy/ENV-I
 ---
 
 ## Overview
 
-ENV-I is an industrial stock management and inventory tracking module engineered for electronics manufacturing and field repair facilities.
+ENV-I is the inventory and stock management module of the T-Ecosystem. It is built with Next.js and can be installed as an offline-capable PWA.
 
-### Capabilities
+## Features
 
-- **Lot & Batch Control:** Precise component batch tracking and serial number indexing.
-- **Barcode Integration:** Instant component lookup and automated stock check-in/check-out via hardware scanners.
-- **Localization:** 100% bilingual UI with localized PDF/Excel report exports.
+- **Product catalog:** Stock, consumable and fixed-asset items; barcode, model number, multi-currency prices.
+- **Lot tracking:** FIFO allocation, expiry monitoring and serial numbers.
+- **Warehouse:** Drag-and-drop zone and shelf editor; warehouse → zone → shelf → bin locations.
+- **Movements:** Receipts, sales, counts, returns and inter-warehouse transfers.
+- **Purchasing and proposals:** Purchase orders and PDF proposals.
+- **Alerts:** Low stock, out of stock and expiry alarms.
+- **Access and audit:** Role-based access and a history of actions.
+
+## Status
+
+Active development (beta).

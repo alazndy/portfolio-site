@@ -4,21 +4,27 @@ title: "Oyuntd"
 category: "Diğer"
 area: "diger"
 status: "Pending"
-summary: "Browser-based tower defense strategy game engine built with HTML5 Canvas and TypeScript."
+summary: "A hybrid tower defense prototype in React, TypeScript and HTML5 Canvas where the player builds the path and tower efficiency depends on neighbouring towers."
 techStack: [React, TypeScript, Vite, HTML5 Canvas, Zustand, Tailwind CSS, Capacitor, Framer Motion]
 date: 2026-02-01
-github: https://github.com/alazndy/Oyuntd
-manuals:
-  - title: "Oyuntd README"
-    href: "https://github.com/alazndy/Oyuntd/blob/main/README.md"
-    description: "Oyunun temel mekaniği, teknoloji yığını ve yerel çalıştırma adımları."
-    format: "Markdown"
 gallery:
   - src: "/projects/Oyuntd.png"
     alt: "Oyuntd Thermal Grid Maze Master"
-    caption: "Neon arayüzlü Tower Defense prototipi ve ısı rezonansı mekaniği."
+    caption: "A neon tower defense prototype with a heat resonance mechanic."
 ---
 
 ## Overview
 
-Fast 2D strategy game featuring custom pathfinding algorithms, projectile physics, and responsive wave management.
+Oyuntd, also named **Thermal Grid: Maze Master**, is a tower defense prototype. The player does not only place towers, but also builds the path enemies follow.
+
+## Mechanics
+
+- **Maze building:** The layout of towers and structures creates the enemy path.
+- **Thermal resonance:** The number of neighbours changes a tower's efficiency.
+- **Cold:** 0–1 neighbours, low output.
+- **Resonant:** 2–3 neighbours, maximum power.
+- **Overheat:** 4 or more neighbours, shutdown.
+
+## Status
+
+Prototype. Game board, tower selection, upgrade panel, waves, mobile navigation and game over flows exist; content and distribution are not finished.

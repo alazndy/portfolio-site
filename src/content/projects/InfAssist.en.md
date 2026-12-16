@@ -5,7 +5,6 @@ category: "Mobil & Oyun"
 area: "lab"
 status: "Early"
 date: "2026-10-01"
-github: "https://github.com/gturhan71/infassist"
 live: "https://alazlab.com/infassist"
 gallery:
   - src: "/projects/InfAssist/en/01-inbox.png"
@@ -57,4 +56,3 @@ Android `1.0.2` is being prepared for closed testing; there is no public Google 
 
 - [Gizlilik Politikası (Türkçe)](https://alazlab.com/tr/infassist/privacy-policy)
 - [Privacy Policy in English](https://alazlab.com/en/infassist/privacy-policy)
-- [View the source code on GitHub](https://github.com/gturhan71/infassist)

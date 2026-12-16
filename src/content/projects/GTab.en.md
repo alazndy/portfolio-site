@@ -5,23 +5,33 @@ category: Browser Extensions
 area: lab
 status: Live
 version: v4.3.0
-summary: "Privacy-first modular new tab workspace for Chrome, integrating Google Tasks, Calendar, and local notes with zero external servers."
-techStack: [JavaScript, Chrome Extension API, Google OAuth 2.0, Google Tasks API, Google Calendar API, HTML/CSS]
+summary: "A customizable new tab page for Chrome with Google Tasks, Calendar and weather widgets in a drag-and-drop grid."
+techStack: [React 19, TypeScript, Vite, Chrome Extension Manifest V3, Google OAuth 2.0, Google Tasks API, Google Calendar API]
 date: 2026-01-10
 github: https://github.com/alazndy/GTab
 live: https://chromewebstore.google.com/detail/gtab-ki%C5%9Fiselle%C5%9Ftirilebili/ablekgbicginadinndchdojklkojgbdb
 gallery:
   - src: "/projects/GTab.png"
-    alt: "GTab Chrome yeni sekme paneli önizlemesi"
-    caption: "Modüler widget ızgarası ve kişiselleştirilebilir yeni sekme deneyimi."
+    alt: "GTab Chrome new tab dashboard preview"
+    caption: "A modular widget grid for a personal new tab."
 ---
 
 ## Overview
 
-GTab is a high-performance, customizable new tab Chrome extension built under Manifest V3 specifications. It consolidates daily task lists, calendar agendas, weather telemetry, and quick notes into a responsive grid layout.
+GTab replaces Chrome's default new tab page with a customizable, widget-based dashboard.
 
-### Key Capabilities
+## Features
 
-- **Zero-Server Architecture:** All user data, tokens, and widget states reside entirely within local Chrome storage.
-- **Google Services Sync:** Direct OAuth2 integration with Google Tasks and Google Calendar APIs without third-party middleman servers.
-- **Offline First:** Instant tab rendering with cached local state, synchronizing changes seamlessly upon reconnect.
+- **Modular grid:** Move and resize widgets with drag and drop.
+- **Google Tasks and Calendar:** Your tasks and agenda on the new tab.
+- **Weather:** Data from Open-Meteo.
+- **Pomodoro and quick notes.**
+- **Shortcuts:** Folders, groups and instant filtering.
+
+## Data and Privacy
+
+GTab has no server of its own. Settings are stored in the browser; widgets fetch data directly from the services they use (Google APIs, weather and finance services). See the privacy policy for details.
+
+## Technology
+
+A Manifest V3 Chrome extension written in React 19, TypeScript and Vite.

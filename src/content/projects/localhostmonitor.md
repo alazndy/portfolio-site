@@ -3,17 +3,9 @@ image: "/projects/localhostmonitor.png"
 title: "localhostmonitor"
 category: "UI Altyapısı"
 status: "Active"
-summary: "High-performance desktop utility for monitoring local services and system resources with minimal overhead. Features a glassmorphic UI."
+summary: "CPU, RAM, disk ve ağ kullanımını gerçek zamanlı gösteren, Tauri ile yazılmış hafif masaüstü uygulaması."
 techStack: ["Tauri", "Rust", "React 19", "Framer Motion"]
 ---
-
-## Overview
-
-High-performance desktop utility for monitoring local services and system resources with minimal overhead. Features a glassmorphic UI.
-
-## Proje Detayları (README)
-
-
 
 Rust tabanlı Tauri ile güçlendirilmiş, düşük kaynak tüketimli masaüstü sistem izleme uygulaması.
 
@@ -92,7 +84,3 @@ Derlenen uygulama `src-tauri/target/release/bundle/` dizininde platforma özgü 
 | RAM kullanımı | ~30–60 MB | ~150–300 MB |
 | Backend dili | Rust | Node.js |
 | Sistem API erişimi | Doğrudan (Rust) | IPC üzerinden |
-
-
-
-*This project was dynamically imported and enriched from the master portfolio database.*

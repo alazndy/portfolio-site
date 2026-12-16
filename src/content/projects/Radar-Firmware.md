@@ -3,23 +3,15 @@ image: "/projects/Radar-Firmware.png"
 title: "Radar Firmware"
 category: "AI & Veri"
 status: "Pending"
-summary: "Low-level signal processing and CANBus integration firmware for 77GHz radar systems. Handles raw sensor data and communication protocols."
+summary: "ESP32-S3 üzerinde araç radar sensörleri için CAN bus veri alma ve Nextion ekran görselleştirme yazılımları."
 techStack: ["C++", "Arduino"]
 ---
-
-## Overview
-
-Low-level signal processing and CANBus integration firmware for 77GHz radar systems. Handles raw sensor data and communication protocols.
-
-## Proje Detayları (README)
-
-
 
 Araç radar sistemleri için gömülü yazılım ve görselleştirme araçları koleksiyonu.
 
 ## Hakkında
 
-Bu proje, UniControl Pro donanımı üzerinde çalışan araç radar sistemleri için geliştirilmiş firmware ve görselleştirme araçlarını içermektedir. Nextion HMI ekran entegrasyonu ve Python tabanlı PC render scriptleri dahil, farklı görüntüleme yöntemlerini kullanan birden fazla iterasyonu kapsar.
+Bu proje, ESP32-S3 üzerinde çalışan araç radar sistemleri için geliştirilmiş firmware ve görselleştirme araçlarını içermektedir. Nextion HMI ekran entegrasyonu ve Python tabanlı PC render scriptleri dahil, farklı görüntüleme yöntemlerini kullanan birden fazla iterasyonu kapsar.
 
 ## İçerik
 
@@ -41,7 +33,7 @@ Bu proje, UniControl Pro donanımı üzerinde çalışan araç radar sistemleri 
 ## Teknoloji Yığını
 
 - **Firmware Dili:** C++ (Arduino framework)
-- **Platform:** ESP32-S3 (UniControl Pro)
+- **Platform:** ESP32-S3 
 - **İletişim:** CAN bus (TWAI), UART
 - **Ekran:** Nextion HMI
 - **Görselleştirme:** Python 3
@@ -71,7 +63,7 @@ Python 3.8 veya üzeri gereklidir.
 
 ### CAN Bus Firmware
 
-`CAN_receive_3_EN/` klasöründeki sketch, CAN bus üzerinden gelen radar verilerini çözümler ve seri port üzerinden iletir. UniControl Pro CAN transceiver devresine bağlı ESP32-S3 ile kullanılır.
+`CAN_receive_3_EN/` klasöründeki sketch, CAN bus üzerinden gelen radar verilerini çözümler ve seri port üzerinden iletir. CAN transceiver devresine bağlı ESP32-S3 ile kullanılır.
 
 ## Versiyon Geçmişi
 
@@ -80,13 +72,3 @@ Python 3.8 veya üzeri gereklidir.
 | v3 | `radarv3/radarv3.ino` | Arşiv |
 | v4 | `radarv3/radar4.ino` | Arşiv |
 | v7 | `radar7/` | Aktif / Güncel |
-
-## İlgili Projeler
-
-- **UniControl Pro v5.1** — Hedef donanım platformu
-- **Arduino Firmware Sketches** — Genel ESP32-S3 sketch koleksiyonu
-- **UCC APP** — UniControl için endüstriyel HMI mobil arayüzü
-
-
-
-*This project was dynamically imported and enriched from the master portfolio database.*

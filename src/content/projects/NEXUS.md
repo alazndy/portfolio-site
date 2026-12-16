@@ -7,12 +7,6 @@ status: Early
 summary: Windows ve Android için local-first çalışan; Markdown notları, diyagramları, bilgi grafiğini ve isteğe bağlı bulut senkronizasyonunu tek Flutter uygulamasında birleştiren dokümantasyon platformu.
 techStack: [Flutter, Dart, Provider, SQLite, FTS5, Markdown, Google Drive API, GitHub API]
 date: 2026-02-01
-github: https://github.com/alazndy/NEXUS
-manuals:
-  - title: "NEXUS README"
-    href: "https://github.com/alazndy/NEXUS/blob/main/README.md"
-    description: "Kurulum, platform hedefleri, proje yapısı ve mevcut özelliklerin teknik özeti."
-    format: "Markdown"
 gallery:
   - src: "/projects/NEXUS.png"
     alt: "NEXUS dokümantasyon ve diyagram platformu"
@@ -35,7 +29,7 @@ NEXUS, Windows ve Android hedefleri olan bir **local-first dokümantasyon ve çi
 
 Dosyalar önce yerel çalışma alanında tutulur. Kod tabanında Google Drive ve GitHub senkronizasyon servisleri ile çalışma alanını uzaktaki depolara aktaracak akışlar bulunur; bu entegrasyonlar ürünün temel yerel kullanımından ayrıdır.
 
-Çalışma alanı sağlayıcısı, parola verildiğinde dosya okuma/yazma katmanına şifreleme servisini bağlayabilir. AES-256/E2EE ve senkronizasyonun tüm operasyonel ayrıntıları için repository durumunu kontrol etmek gerekir; bu sayfa tamamlanmış bir güvenlik sertifikasyonu iddiasında bulunmaz.
+Çalışma alanı sağlayıcısı, parola verildiğinde dosya okuma/yazma katmanına şifreleme servisini bağlayabilir. AES-256/E2EE ve senkronizasyonun tüm operasyonel ayrıntıları bu sayfanın kapsamı dışındadır; bu sayfa tamamlanmış bir güvenlik sertifikasyonu iddiasında bulunmaz.
 
 ## Kurulum
 
@@ -46,7 +40,7 @@ flutter run -d windows
 flutter run -d android
 ```
 
-Flutter SDK 3.41+ ve Dart 3.11+ gereksinimleri repository README’sinde belirtilmiştir. Proje özel bir çalışma olduğu için bu sayfada herkese açık APK/EXE paketi yayınlanmamaktadır.
+Flutter SDK 3.41+ ve Dart 3.11+ gerekir. Proje özel bir çalışma olduğu için bu sayfada herkese açık APK/EXE paketi yayınlanmamaktadır.
 
 ## Kod Yapısı
 

@@ -4,8 +4,8 @@ title: "Weave"
 category: "Hardware & Embedded"
 area: "muhendislik"
 status: "Active"
-summary: "T-Ecosystem için çok sayfalı elektrik şeması ve kablolama tasarım aracı; canvas düzenleme, komponent kütüphanesi, otomatik bağlantı rotalama, BOM ve export akışlarını birleştirir."
-techStack: [React 19, TypeScript, Vite, Tailwind CSS 4, Radix UI, Firebase, PDF.js, html2canvas, Electron, Capacitor]
+summary: "Sistem kablolama şemaları için bağımsız editör: ürün görsellerine port işaretle, çok sayfalı paftalarda bağla, pin haritası ve malzeme listesi al."
+techStack: [React 19, TypeScript, Vite, Tailwind CSS 4, Radix UI, PDF.js, Electron, Capacitor]
 github: https://github.com/alazndy/Weave
 manuals:
   - title: "Weave README"
@@ -20,40 +20,24 @@ gallery:
 
 ## Genel Bakış
 
-Weave, T-Ecosystem içindeki elektrik şeması ve kablolama tasarım aracıdır. Çok sayfalı teknik çizimleri, tekrar kullanılabilir komponent şablonlarını ve proje çıktısını tek çalışma alanında toplar.
+Weave, sistem kablolama şemaları için bağımsız bir editördür: bir ürünün fotoğrafını çeker ya da içe aktarırsın, bağlantı noktalarını (port) işaretlersin, ürünleri çok sayfalı çizim paftalarına yerleştirip birbirine bağlarsın. Çıktı; antet, pin haritası ve malzeme listesi (BOM) içeren bir montaj dokümanıdır.
 
-## Tasarım Akışı
+Her şey yerelde çalışır: hesap, sunucu ve telemetri yoktur.
 
-- **Canvas çalışma alanı:** Komponentleri yerleştirme, bağlantı çizme ve sayfalar arasında çalışma.
-- **Komponent kütüphanesi:** Ürün ve blok şablonlarını yeniden kullanma, içe/dışa aktarma.
-- **Bağlantı rotalama:** Ortogonal otomatik rotalama ve bağlantı görünümünü düzenleme.
-- **Proje çıktıları:** Aktif sayfadan görsel export, UPH export ve BOM üretimi.
-- **Entegrasyon:** ENV-I envanter bağlantısı ve Google Drive yedekleme akışları.
-- **Geçmiş:** Snapshot tabanlı undo/redo ve proje dosyası işlemleri.
+## Özellikler
 
-AI analizi, Firebase ve senkronizasyon katmanları kod tabanında bulunan entegrasyonlardır; üretim ortamındaki kullanım için ilgili kimlik bilgileri ve yapılandırma gerekir.
+- **Ürün editörü:** Görsel veya PDF içe aktarma; yön, konnektör tipi, gerilim, akım ve güç bilgili portlar.
+- **Kütüphaneler:** Birden fazla yerel ürün kütüphanesi, JSON içe/dışa aktarma.
+- **Canvas:** Izgara hizalama; eğri, düz ve dik kablolar; cihaz etrafından otomatik rotalama.
+- **Paftalar:** Antetli A3/A4/A6 sayfalar, yatay veya dikey.
+- **3D ve teknik resim:** STEP modelleri açma, görünüş, kesit, ölçülendirme ve DXF dışa aktarma.
+- **Dışa aktarma:** PNG, CSV BOM ve pin haritası.
+- **AI (isteğe bağlı):** Kendi Google Gemini anahtarınla şema inceleme ve görselden BOM çıkarma.
 
 ## Teknik Yapı
 
-React 19 ve TypeScript tabanlı arayüz Vite ile geliştirilir. Canvas, layout, kütüphane ve modal katmanları ayrı bileşenlere ayrılmıştır. Masaüstü için Electron, mobil paketleme için Capacitor yapılandırması bulunur. PDF okuma ve görsel dışa aktarma akışlarında `pdfjs-dist` ve `html2canvas` kullanılır.
-
-## Kurulum
-
-Gereksinimler: Node.js 18+ ve npm veya pnpm.
-
-```bash
-npm install
-npm run dev
-```
-
-Üretim derlemesi için:
-
-```bash
-npm run build
-```
-
-Test komutları ve güncel mimari notları repository README’sinde yer alır. Hazır Windows yükleyicisi bu portföy sayfasında doğrudan dağıtılmıyor; indirme yerine kaynak repository ve kurulum kılavuzu sunuluyor.
+React 19, TypeScript ve Vite. Masaüstü için Electron, mobil paketleme için Capacitor.
 
 ## Durum
 
-Aktif geliştirme. Temel canvas, proje dosyası, sayfa, komponent, export ve entegrasyon akışları mevcut; Firebase, AI analizi ve bulut senkronizasyonu için ek production hardening çalışmaları gerekiyor.
+Aktif geliştirme (alfa).
