@@ -27,7 +27,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #e9a23b;outline-offse
 .label{font-size:11px;letter-spacing:.2em;text-align:center;margin-top:16px;opacity:.65}
 input[type=text]{font:14px 'DM Mono',monospace;padding:10px 14px;border:1.5px solid var(--ink);border-radius:99px;background:#fff8;width:100%;max-width:280px;text-align:center}
 .screen{position:relative;aspect-ratio:4/3;background:#111;border:10px solid var(--ink);border-radius:8px;overflow:hidden}
-video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+video{width:100%;height:100%;object-fit:cover}
+#zoomRow{align-items:center;flex-wrap:nowrap}
+#zoom{flex:1;max-width:240px;accent-color:var(--red)}
+#zoomVal{font-size:12px;min-width:3.5em}
 #count{position:absolute;inset:0;display:grid;place-items:center;font:400 120px 'DM Serif Display',serif;color:#fff;text-shadow:0 4px 24px #000}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
 #flash.go{opacity:1;transition:none}
@@ -63,6 +66,7 @@ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 <section id="booth" class="card hide">
   <div class="screen"><video id="video" autoplay muted playsinline></video><div id="count"></div><div id="flash"></div></div>
   <p id="status" role="status"></p>
+  <div class="row" id="zoomRow"><button id="flip" aria-label="Kamerayı çevir">⟲ Çevir</button><input type="range" id="zoom" step="0.1" aria-label="Yakınlaştır"><span id="zoomVal"></span></div>
   <div id="thumbs"></div>
   <div id="invite" class="hide">
     <p class="note" id="link"></p>
@@ -94,7 +98,7 @@ const LAYOUTS={'4lü şerit':{n:4,cols:1},'3lü şerit':{n:3,cols:1},'2×2':{n:4
 const FRAMES={Beyaz:['#fbfaf6','#24140f'],Siyah:['#141214','#f4ecdd'],Krem:['#eadfc6','#4a2b1d'],Bordo:['#5a0f1c','#f4ecdd'],Pembe:['#f3c6cf','#6d1f35'],Mavi:['#bfd3e6','#1d3252']};
 const FILTERS=['Doğal','Siyah-beyaz','Nostalji','Soft'];
 const DECOS=['Yok','Kalp','Yıldız'];
-const S={layout:'4lü şerit',timer:3,frame:'Beyaz',filter:'Doğal',deco:'Yok',shots:[],n:4,mode:'solo',host:true,busy:false,run:0};
+const S={layout:'4lü şerit',timer:3,frame:'Beyaz',filter:'Doğal',deco:'Yok',shots:[],n:4,mode:'solo',host:true,busy:false,run:0,facing:'user',zoom:1,digital:1};
 const room=new URLSearchParams(location.search).get('oda');
 let stream,peer,conn;
 
@@ -122,19 +126,40 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function camera(){
   if(stream)return true;
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
-    $('video').srcObject=stream;await $('video').play().catch(()=>{});return true;
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:1280},height:{ideal:960}},audio:false});
+    $('video').srcObject=stream;await $('video').play().catch(()=>{});setupZoom();return true;
   }catch(e){
     status('Kamera açılamadı. Tarayıcıdan kamera iznini ver; sayfa https adresinde veya bilgisayarda Chrome ile açık olmalı.');return false;
   }
 }
+function nativeZoom(){const t=stream&&stream.getVideoTracks()[0];return t&&t.getCapabilities&&t.getCapabilities().zoom}
+function setupZoom(){
+  const z=nativeZoom(),r=$('zoom');
+  r.min=z?z.min:1;r.max=z?Math.min(z.max,Math.max(5,z.min)):3;
+  S.zoom=Math.min(Math.max(1,+r.min),+r.max);r.value=S.zoom;applyZoom();
+}
+function applyZoom(){
+  const native=nativeZoom();S.digital=native?1:S.zoom;
+  if(native)stream.getVideoTracks()[0].applyConstraints({advanced:[{zoom:S.zoom}]}).catch(()=>{});
+  $('video').style.transform=`scale(${S.facing==='user'?-S.digital:S.digital},${S.digital})`;
+  $('zoomVal').textContent=S.zoom.toFixed(1)+'×';
+}
+$('zoom').oninput=e=>{S.zoom=+e.target.value;applyZoom()};
+$('flip').onclick=async()=>{
+  if(!stream)return;
+  $('flip').disabled=true;
+  const previous=S.facing;S.facing=previous==='user'?'environment':'user';
+  stream.getTracks().forEach(t=>t.stop());stream=null;
+  if(!await camera()){S.facing=previous;if(await camera())status('Diğer kamera açılamadı.')}
+  $('flip').disabled=false;
+};
 function stopAll(){
-  S.run++;S.busy=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;
+  $('flip').disabled=false;S.run++;S.busy=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;
   const p=peer;peer=conn=null;p&&p.destroy();$('count').textContent='';
 }
-function crop(src,sw,sh,mirror){
+function crop(src,sw,sh,mirror,zoom=1){
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;
+  const k=Math.max(W/sw,H/sh)*zoom,w=sw*k,h=sh*k;
   if(mirror){x.translate(W,0);x.scale(-1,1)}
   x.drawImage(src,(W-w)/2,(H-h)/2,w,h);return c;
 }
@@ -160,12 +185,14 @@ function mine(i){return S.mode==='solo'||(i%2===0)===S.host}
 async function takeOne(i,sec){
   const run=S.run,me=mine(i);S.busy=true;buttons();
   status(`Kare ${i+1}/${S.n} · `+(me?'sıra sende, poz ver!':'sıra karşı tarafta'));
+  $('flip').disabled=me;
   for(let t=sec;t>0;t--){$('count').textContent=me?t:'';await sleep(1000);if(run!==S.run)return false}
   $('count').textContent='';
   if(!me)return true;
   const v=$('video');
   $('flash').classList.add('go');setTimeout(()=>$('flash').classList.remove('go'),90);
-  const c=crop(v,v.videoWidth||W,v.videoHeight||H,true);
+  const c=crop(v,v.videoWidth||W,v.videoHeight||H,S.facing==='user',S.digital);
+  $('flip').disabled=false;
   if(conn&&conn.open)conn.send({t:'shot',i,data:c.toDataURL('image/jpeg',.88)});
   accept(i,c);return true;
 }
