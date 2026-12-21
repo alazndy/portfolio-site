@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/about', destination: '/hakkimda', permanent: true },
+      { source: '/kabin', destination: '/kabin/index.html', permanent: false },
       { source: '/projects/:slug([^./]+)', destination: '/proje/:slug', permanent: true },
     ];
   },
