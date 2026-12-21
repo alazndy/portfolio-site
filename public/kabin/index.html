@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto Kabin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#5a0f1c">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--curtain:#5a0f1c;--deep:#3a0812;--cream:#f4ecdd;--ink:#24140f;--red:#c8342f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'DM Mono',monospace;color:var(--ink);padding:24px 14px 40px;
+ background:repeating-linear-gradient(90deg,var(--deep) 0,var(--curtain) 34px,#6d1524 48px,var(--curtain) 62px,var(--deep) 96px)}
+main{max-width:620px;margin:auto}
+h1{font:italic 400 clamp(40px,11vw,64px)/1 'DM Serif Display',serif;color:var(--cream);text-align:center}
+.sub{color:var(--cream);opacity:.75;text-align:center;font-size:12px;letter-spacing:.3em;margin:6px 0 20px}
+.card{background:var(--cream);border-radius:6px;padding:18px;box-shadow:0 18px 40px #0007}
+.hide{display:none!important}
+button,.btn{font:500 14px 'DM Mono',monospace;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 16px;border-radius:99px;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.on{background:var(--ink);color:var(--cream)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #e9a23b;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.label{font-size:11px;letter-spacing:.2em;text-align:center;margin-top:16px;opacity:.65}
+input[type=text]{font:14px 'DM Mono',monospace;padding:10px 14px;border:1.5px solid var(--ink);border-radius:99px;background:#fff8;width:100%;max-width:280px;text-align:center}
+.screen{position:relative;aspect-ratio:4/3;background:#111;border:10px solid var(--ink);border-radius:8px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:400 120px 'DM Serif Display',serif;color:#fff;text-shadow:0 4px 24px #000}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+#flash.go{opacity:1;transition:none}
+#status{text-align:center;margin-top:12px;font-size:13px;min-height:1.5em}
+#thumbs{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+#thumbs canvas,#thumbs span{width:70px;aspect-ratio:4/3;border:1.5px solid var(--ink);border-radius:3px}
+#thumbs span{display:grid;place-items:center;font-size:12px;opacity:.4}
+#thumbs canvas{cursor:pointer}
+#out{display:block;margin:auto;max-width:100%;max-height:70vh;box-shadow:0 8px 24px #0005;animation:print 1.6s ease-out}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-20px)}to{clip-path:inset(0);transform:none}}
+@media(prefers-reduced-motion:reduce){#out{animation:none}}
+.swatch{width:36px;height:36px;padding:0;border-radius:50%}
+.swatch.on{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:12px;text-align:center;margin-top:12px;opacity:.7;line-height:1.5;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1>Foto Kabin</h1>
+<p class="sub">POZ VER · BEKLE · SAKLA</p>
+
+<section id="home" class="card">
+  <p class="label">DÜZEN</p><div class="row" id="layouts"></div>
+  <p class="label">GERİ SAYIM</p><div class="row" id="timers"></div>
+  <div class="row" id="starts">
+    <button class="main" id="solo">Bu cihazla çek</button>
+    <button id="duo">İki cihazla sırayla çek</button>
+  </div>
+  <div class="row"><label class="btn">Galeriden fotoğraf seç<input id="files" type="file" accept="image/*" multiple class="hide"></label></div>
+  <p class="note" id="homeNote"></p>
+</section>
+
+<section id="booth" class="card hide">
+  <div class="screen"><video id="video" autoplay muted playsinline></video><div id="count"></div><div id="flash"></div></div>
+  <p id="status" role="status"></p>
+  <div id="thumbs"></div>
+  <div id="invite" class="hide">
+    <p class="note" id="link"></p>
+    <div class="row"><button id="copy">Davet linkini kopyala</button></div>
+  </div>
+  <div class="row">
+    <button class="main" id="shoot">Çekime başla</button>
+    <button id="done" class="hide">Fotoğrafları bas</button>
+    <button id="back">Çık</button>
+  </div>
+</section>
+
+<section id="result" class="card hide">
+  <canvas id="out"></canvas>
+  <p class="label">ÇERÇEVE</p><div class="row" id="frames"></div>
+  <p class="label">FİLTRE</p><div class="row" id="filters"></div>
+  <p class="label">SÜS</p><div class="row" id="decos"></div>
+  <p class="label">ALT YAZI</p><div class="row"><input type="text" id="caption" maxlength="24" value="biz" aria-label="Alt yazı"></div>
+  <div class="row"><button class="main" id="save">Kaydet</button><button id="again">Yeniden çek</button></div>
+  <p class="note">Telefonda açılan menüden “Görüntüyü Kaydet”i seçebilirsin.</p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const W=960,H=720;
+const LAYOUTS={'4lü şerit':{n:4,cols:1},'3lü şerit':{n:3,cols:1},'2×2':{n:4,cols:2},'2×3':{n:6,cols:2}};
+const FRAMES={Beyaz:['#fbfaf6','#24140f'],Siyah:['#141214','#f4ecdd'],Krem:['#eadfc6','#4a2b1d'],Bordo:['#5a0f1c','#f4ecdd'],Pembe:['#f3c6cf','#6d1f35'],Mavi:['#bfd3e6','#1d3252']};
+const FILTERS=['Doğal','Siyah-beyaz','Nostalji','Soft'];
+const DECOS=['Yok','Kalp','Yıldız'];
+const S={layout:'4lü şerit',timer:3,frame:'Beyaz',filter:'Doğal',deco:'Yok',shots:[],n:4,mode:'solo',host:true,busy:false,run:0};
+const room=new URLSearchParams(location.search).get('oda');
+let stream,peer,conn;
+
+function chips(box,items,key,after,swatch){
+  items.forEach(v=>{
+    const b=document.createElement('button');
+    if(swatch){b.className='swatch';b.style.background=FRAMES[v][0];b.title=v;b.setAttribute('aria-label',v)}
+    else b.textContent=key==='timer'?v+' sn':v;
+    const mark=()=>[...$(box).children].forEach((c,i)=>c.classList.toggle('on',items[i]===S[key]));
+    b.onclick=()=>{S[key]=v;mark();after&&after()};
+    $(box).append(b);mark();
+  });
+}
+chips('layouts',Object.keys(LAYOUTS),'layout');
+chips('timers',[3,5,10],'timer');
+chips('frames',Object.keys(FRAMES),'frame',render,true);
+chips('filters',FILTERS,'filter',render);
+chips('decos',DECOS,'deco',render);
+$('caption').oninput=render;
+
+function show(id){['home','booth','result'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+function status(t){$('status').textContent=t}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+async function camera(){
+  if(stream)return true;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+    $('video').srcObject=stream;await $('video').play().catch(()=>{});return true;
+  }catch(e){
+    status('Kamera açılamadı. Tarayıcıdan kamera iznini ver; sayfa https adresinde veya bilgisayarda Chrome ile açık olmalı.');return false;
+  }
+}
+function stopAll(){
+  S.run++;S.busy=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;
+  const p=peer;peer=conn=null;p&&p.destroy();$('count').textContent='';
+}
+function crop(src,sw,sh,mirror){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;
+  if(mirror){x.translate(W,0);x.scale(-1,1)}
+  x.drawImage(src,(W-w)/2,(H-h)/2,w,h);return c;
+}
+function thumbs(){
+  $('thumbs').innerHTML='';
+  for(let i=0;i<S.n;i++){
+    let el;
+    if(S.shots[i]){el=crop(S.shots[i],W,H);el.title='Bu kareyi yeniden çek';el.onclick=()=>retake(i)}
+    else{el=document.createElement('span');el.textContent=i+1}
+    $('thumbs').append(el);
+  }
+  const full=S.shots.filter(Boolean).length===S.n;
+  $('done').classList.toggle('hide',!full);
+}
+function ready(){return S.mode==='solo'||(conn&&conn.open)}
+function buttons(){
+  $('shoot').classList.toggle('hide',!S.host);
+  $('shoot').disabled=S.busy||!ready();
+  $('done').disabled=S.busy;
+}
+function mine(i){return S.mode==='solo'||(i%2===0)===S.host}
+
+async function takeOne(i,sec){
+  const run=S.run,me=mine(i);S.busy=true;buttons();
+  status(`Kare ${i+1}/${S.n} · `+(me?'sıra sende, poz ver!':'sıra karşı tarafta'));
+  for(let t=sec;t>0;t--){$('count').textContent=me?t:'';await sleep(1000);if(run!==S.run)return false}
+  $('count').textContent='';
+  if(!me)return true;
+  const v=$('video');
+  $('flash').classList.add('go');setTimeout(()=>$('flash').classList.remove('go'),90);
+  const c=crop(v,v.videoWidth||W,v.videoHeight||H,true);
+  if(conn&&conn.open)conn.send({t:'shot',i,data:c.toDataURL('image/jpeg',.88)});
+  accept(i,c);return true;
+}
+let waiting={};
+function accept(i,c){S.shots[i]=c;thumbs();waiting[i]&&waiting[i]();delete waiting[i]}
+
+async function sequence(list){
+  const run=S.run;
+  for(const i of list){
+    S.shots[i]=null;thumbs();
+    const got=new Promise(r=>waiting[i]=r);
+    conn&&conn.open&&conn.send({t:'turn',i,sec:S.timer});
+    if(!await takeOne(i,S.timer))return;
+    await got;if(run!==S.run)return;
+    await sleep(700);
+  }
+  S.busy=false;buttons();status('Hepsi hazır. Beğenmediğin kareye dokunup yeniden çekebilirsin.');
+  conn&&conn.open&&conn.send({t:'idle'});
+}
+function retake(i){if(!S.busy&&S.host&&stream&&ready())sequence([i])}
+$('shoot').onclick=()=>{S.shots=[];sequence([...Array(S.n).keys()])};
+$('done').onclick=()=>{conn&&conn.open&&conn.send({t:'print'});print()};
+
+function print(){show('result');const o=$('out');o.style.animation='none';o.offsetWidth;o.style.animation='';render()}
+
+function wire(c){
+  conn=c;
+  c.on('open',()=>{
+    $('invite').classList.add('hide');
+    if(S.host){c.send({t:'hello',n:S.n,layout:S.layout});status('Bağlandınız! İlk kare bu cihazda.')}
+    else status('Bağlandınız! Çekimi diğer cihaz başlatacak.');
+    buttons();
+  });
+  c.on('data',m=>{
+    if(m.t==='hello'){S.n=m.n;S.layout=m.layout;S.shots=[];thumbs()}
+    if(m.t==='turn'){show('booth');S.shots[m.i]=null;thumbs();takeOne(m.i,m.sec)}
+    if(m.t==='shot'){const im=new Image();im.onload=()=>accept(m.i,crop(im,im.width,im.height));im.src=m.data}
+    if(m.t==='idle'){S.busy=false;buttons();status('Hepsi hazır.')}
+    if(m.t==='print')print();
+  });
+  c.on('close',()=>{S.run++;S.busy=false;conn=null;$('count').textContent='';buttons();status('Bağlantı koptu. Çık deyip yeniden bağlanın.')});
+}
+function begin(mode,host){
+  stopAll();S.mode=mode;S.host=host;S.shots=[];S.n=LAYOUTS[S.layout].n;
+  show('booth');$('invite').classList.add('hide');thumbs();buttons();
+}
+$('solo').onclick=async()=>{begin('solo',true);status('Hazır olunca başla.');await camera()};
+$('duo').onclick=async()=>{
+  begin('duo',true);
+  if(!window.Peer)return status('Bağlantı kütüphanesi yüklenemedi. İnterneti kontrol et.');
+  if(!/^https?:/.test(location.protocol))return status('İki cihaz modu için sayfanın bir web adresinde (https) açılması gerekiyor.');
+  if(!await camera())return;
+  const code=Math.random().toString(36).slice(2,8);
+  status('Oda hazırlanıyor…');
+  peer=new Peer('fotokabin-'+code);
+  peer.on('open',()=>{
+    const url=location.origin+location.pathname+'?oda='+code;
+    $('link').textContent=url;$('invite').classList.remove('hide');status('Bu linki diğer cihazda aç.');
+    $('copy').onclick=()=>navigator.clipboard.writeText(url).then(()=>$('copy').textContent='Kopyalandı',()=>$('copy').textContent='Linki elle seç');
+  });
+  peer.on('connection',c=>{if(conn){c.close();return}wire(c)});
+  peer.on('error',e=>status('Bağlantı hatası ('+e.type+'). Çık deyip tekrar dene.'));
+};
+async function join(){
+  begin('duo',false);
+  if(!await camera())return;
+  if(!window.Peer)return status('Bağlantı kütüphanesi yüklenemedi.');
+  status('Odaya bağlanılıyor…');
+  peer=new Peer();
+  peer.on('open',()=>wire(peer.connect('fotokabin-'+room,{reliable:true})));
+  peer.on('error',e=>status('Bağlanılamadı ('+e.type+'). Link güncel mi, diğer cihaz açık mı?'));
+}
+$('back').onclick=()=>{stopAll();if(room)history.replaceState(null,'',location.pathname);show('home')};
+$('again').onclick=()=>{
+  if(stream&&ready()){show('booth');S.shots=[];thumbs();buttons();status(S.host?'Hazır olunca başla.':'Çekimi diğer cihaz başlatacak.')}
+  else{stopAll();show('home')}
+};
+
+$('files').onchange=async e=>{
+  const n=LAYOUTS[S.layout].n,files=[...e.target.files].slice(0,n);e.target.value='';
+  if(files.length<n)return $('homeNote').textContent=`Bu düzen için ${n} fotoğraf seç.`;
+  try{
+    const imgs=await Promise.all(files.map(f=>createImageBitmap(f)));
+    stopAll();S.n=n;S.shots=imgs.map(i=>crop(i,i.width,i.height));print();
+  }catch{$('homeNote').textContent='Fotoğraflardan biri açılamadı. JPG veya PNG dene.'}
+};
+
+function filtered(src){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(src,0,0);
+  if(S.filter==='Doğal')return c;
+  const d=x.getImageData(0,0,W,H),p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    let r=p[i],g=p[i+1],b=p[i+2];const l=.3*r+.59*g+.11*b;
+    if(S.filter==='Siyah-beyaz'){r=g=b=(l-128)*1.18+132+(Math.random()-.5)*22}
+    else if(S.filter==='Nostalji'){const n=(Math.random()-.5)*18;r=l*1.05+34+n;g=l*.95+20+n;b=l*.78+16+n}
+    else{r=r*.86+44;g=g*.85+37;b=b*.85+40}
+    p[i]=r;p[i+1]=g;p[i+2]=b;
+  }
+  x.putImageData(d,0,0);return c;
+}
+function shape(x,kind,cx,cy,r,color){
+  x.fillStyle=color;x.beginPath();
+  if(kind==='Kalp'){
+    x.moveTo(cx,cy+r);x.bezierCurveTo(cx-r*1.8,cy-r*.2,cx-r*.7,cy-r*1.4,cx,cy-r*.4);
+    x.bezierCurveTo(cx+r*.7,cy-r*1.4,cx+r*1.8,cy-r*.2,cx,cy+r);
+  }else for(let i=0;i<10;i++){const a=Math.PI*i/5-Math.PI/2,q=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}
+  x.fill();
+}
+function render(){
+  if(!S.shots.length||S.shots.filter(Boolean).length<S.n)return;
+  let cols=LAYOUTS[S.layout].cols;
+  const rows=Math.ceil(S.n/cols),m=52,g=30,foot=230;
+  const o=$('out');o.width=m*2+cols*W+(cols-1)*g;o.height=m+rows*H+(rows-1)*g+foot;
+  const x=o.getContext('2d'),[bg,fg]=FRAMES[S.frame];
+  x.fillStyle=bg;x.fillRect(0,0,o.width,o.height);
+  S.shots.slice(0,S.n).forEach((s,i)=>x.drawImage(filtered(s),m+(i%cols)*(W+g),m+Math.floor(i/cols)*(H+g)));
+  x.fillStyle=fg;x.textAlign='center';
+  x.font="600 100px Caveat, cursive";x.fillText($('caption').value,o.width/2,o.height-112,o.width-2*m);
+  x.font="400 34px 'DM Mono', monospace";x.fillText(new Date().toLocaleDateString('tr-TR'),o.width/2,o.height-48);
+  if(S.deco!=='Yok'){
+    const c=S.frame==='Bordo'||S.frame==='Siyah'?'#f3c6cf':'#c8342f';
+    for(let r=0;r<rows;r++){const y=m+r*(H+g);shape(x,S.deco,m+8,y+14,34,c);shape(x,S.deco,o.width-m-6,y+H-8,26,c)}
+    shape(x,S.deco,m+80,o.height-90,30,c);shape(x,S.deco,o.width-m-80,o.height-90,30,c);
+  }
+}
+document.fonts&&document.fonts.ready.then(render);
+
+$('save').onclick=()=>$('out').toBlob(async blob=>{
+  const file=new File([blob],'foto-kabin.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.append(a);a.click();a.remove();
+},'image/png');
+
+if(room){$('starts').innerHTML='';const b=document.createElement('button');b.className='main';b.textContent='Davete katıl';b.onclick=join;$('starts').append(b);
+  $('homeNote').textContent='Düzeni ve çekimi daveti gönderen cihaz yönetiyor.'}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
